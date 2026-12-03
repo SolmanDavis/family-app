@@ -566,6 +566,242 @@ body.fern .game-pick{background:#1f1f1f;color:#eee}
 .game-hud{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:8px;z-index:2}.game-hud span{background:rgba(255,255,255,.9);border-radius:16px;padding:6px 12px;font-weight:900;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .game-float{position:absolute;z-index:3;transform:translate(-50%,-50%);font-weight:900;font-size:24px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none;animation:reefPop .9s ease-out forwards}
 .game .adv-end.game-start{background:rgba(0,40,80,.35)}
+
+/* Miss Ginnie's and Coco's Class */
+.cl{position:fixed;inset:0;z-index:9450;display:flex;flex-direction:column;color:#2b2b3a;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:linear-gradient(180deg,#a6def3 0,#d2f1f9 44%,#86d3e8 44.4%,#c4eaf3 45.6%,#f3deb0 45.6%,#e8ca8c 100%)}
+.cl button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.cl-top{display:flex;align-items:center;gap:8px;padding:8px 10px 2px;flex-wrap:nowrap}
+.cl-title{flex:1;min-width:0;font-weight:800;font-size:19px;color:#0f4c5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Chalkboard SE","Comic Sans MS",cursive}
+.cl-nav{display:flex;align-items:center;gap:4px;font-weight:800;white-space:nowrap}
+.cl-garland{white-space:nowrap;overflow:hidden;font-size:15px;letter-spacing:6px;opacity:.75;padding:0 10px;height:20px;line-height:20px}
+.cl-b{border:0;border-radius:14px;background:rgba(255,255,255,.93);padding:8px 12px;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.13);cursor:pointer;white-space:nowrap}
+.cl-b.big{padding:11px 16px;font-size:16px}.cl-b.gold{background:linear-gradient(#fff1a8,#f5c84c)}.cl-b.on{background:#7ee0a5}.cl-b:disabled{opacity:.4}
+.cl-mid{flex:1;min-height:0;display:grid;grid-template-columns:76px minmax(0,1fr) 168px;gap:8px;padding:4px 10px}
+.cl-tools{display:flex;flex-direction:column;gap:6px;overflow-y:auto;background:rgba(255,255,255,.6);border-radius:18px;padding:6px;align-items:center;scrollbar-width:none}
+.cl-t{width:62px;border:0;border-radius:12px;background:#fff;padding:5px 2px 3px;font-size:22px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;flex:0 0 auto}
+.cl-t small{font-size:10px;font-weight:800;color:#555}.cl-t.on{background:#ffe48a;box-shadow:inset 0 0 0 2px #e0a800}
+.cl-sw{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:4px 0}
+.cl-sw button{width:25px;height:25px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer;padding:0}
+.cl-sw button.on{outline:3px solid #e0a800;outline-offset:1px}
+.cl-sz{display:flex;gap:3px}.cl-sz button{width:20px;height:24px;border:0;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.cl-sz button.on{background:#ffe48a}.cl-sz i{display:block;border-radius:50%;background:#333}
+.cl-boardwrap{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.cl-board{position:relative;box-sizing:content-box;border:12px solid #d4a531;border-image:linear-gradient(135deg,#fff3b0,#d4a531 22%,#f9e07a 42%,#b8860b 62%,#fde68a 82%,#c99a2e) 1;box-shadow:0 12px 28px rgba(0,0,0,.25);background:#fff}
+.cl-board canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cl-tmp{opacity:.4;pointer-events:none}
+.cl-quiz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;font-weight:800;color:#c0392b}
+.cl-qring{width:86px;height:86px;border-radius:50%;background:conic-gradient(#ff6b6b calc(var(--p)*1%),#ffe3e3 0);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.cl-qring b{width:66px;height:66px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+.cl-qdone{background:#fff;border-radius:16px;padding:10px 16px;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.2);animation:clPop2 .3s}
+.cl-side{display:flex;flex-direction:column;gap:8px;min-height:0}
+.cl-window{position:relative;flex:0 0 74px;border-radius:12px;border:6px solid #fff;background:linear-gradient(#8fd3f4 0,#c8ecff 55%,#1aa0c6 55%,#55c3df 100%);overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.cl-sun{position:absolute;right:14px;top:8px;width:22px;height:22px;border-radius:50%;background:#ffd84d;box-shadow:0 0 14px #ffe98a}
+.cl-boat{position:absolute;top:22px;font-size:18px;animation:clBoat 18s linear infinite}
+@keyframes clBoat{from{left:-20%}to{left:110%}}
+.cl-star{background:#fff8d6;border:3px solid #f5c518;border-radius:14px;padding:6px;text-align:center;font-size:12px;font-weight:800;cursor:pointer}
+.cl-starp{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;margin-top:3px}
+.muted-star{opacity:.8}
+.cl-front{margin-top:auto;position:relative;display:flex;flex-direction:column;align-items:center}
+.cl-teacher{margin-bottom:-36px;position:relative;z-index:1}
+.cl-desk{position:relative;z-index:2;width:100%;height:58px;background:linear-gradient(#c88c58,#9d643a);border-radius:10px 10px 4px 4px;box-shadow:0 6px 0 #7a4a28}
+.cl-plate{position:absolute;left:50%;transform:translateX(-50%);bottom:9px;background:linear-gradient(#fff6c2,#d9ad3c);border-radius:6px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap;color:#5a3d00;font-family:"Chalkboard SE","Comic Sans MS",cursive;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cl-coco{position:absolute;right:-2px;bottom:40px;cursor:pointer}
+.cl-coco.hop{animation:clHop .5s}
+@keyframes clHop{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.cl-bell{position:absolute;left:4px;bottom:44px;font-size:26px;cursor:pointer;background:none;border:0;padding:0}
+.cl-bell.ring{animation:clRing .9s}
+@keyframes clRing{10%,30%,50%,70%{transform:rotate(-22deg)}20%,40%,60%,80%{transform:rotate(22deg)}}
+.cl-apple{position:absolute;left:34px;bottom:44px;font-size:18px}
+.cl-pupils{display:flex;gap:6px;overflow-x:auto;padding:26px 10px 2px;align-items:flex-end;flex:0 0 auto;scrollbar-width:none}
+.cl-pupil{flex:0 0 auto;width:70px;display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer}
+.cl-face{height:54px;display:flex;align-items:flex-end;justify-content:center}
+.cl-em{line-height:1;display:block}
+.cl-hand{position:absolute;top:-22px;right:2px;font-size:26px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
+.cl-pupil.up .cl-hand{opacity:1;transform:none;animation:clWave .5s ease-in-out infinite alternate}
+@keyframes clWave{to{transform:rotate(18deg) translateY(-3px)}}
+.cl-hat{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:26px;z-index:2;pointer-events:none}
+.cl-deskp{width:68px;background:linear-gradient(#ddb07a,#b27b46);border-radius:6px;padding:2px 0 3px;text-align:center;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);display:flex;flex-direction:column;line-height:1.2;box-shadow:0 3px 0 #8a5a30}
+.cl-deskp small{font-size:10px}
+.cl-act{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 10px;flex:0 0 auto;scrollbar-width:none}
+.cl-bubs{position:absolute;inset:0;pointer-events:none;z-index:60}
+.cl-bub{position:absolute;pointer-events:auto;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:250px;transform:translate(-50%,-100%);animation:clPop .25s;text-align:center}
+.cl-bub:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.cl-bub .mk{display:flex;gap:8px;margin-top:6px;justify-content:center}
+.cl-bub .mk button{border:0;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:800;background:#f1f5f9;cursor:pointer}
+.cl-bub .mk .ok{background:#d6f5df;font-size:22px}.cl-bub .mk .no{background:#ffe0e0;font-size:22px}
+.cl-cocon{color:#d4a531}
+@keyframes clPop{from{transform:translate(-50%,-90%) scale(.6);opacity:0}}
+@keyframes clPop2{from{transform:scale(.6);opacity:0}}
+.cl-fly{position:absolute;z-index:70;font-size:30px;transform:translate(-50%,-50%);transition:left .85s cubic-bezier(.3,.6,.4,1),top .85s cubic-bezier(.4,-.6,.6,1),transform .85s;pointer-events:none}
+.cl-conf{position:absolute;top:-40px;z-index:80;font-size:26px;animation:clFall linear forwards;pointer-events:none}
+@keyframes clFall{to{transform:translateY(calc(100vh + 80px)) rotate(540deg)}}
+.cl-toast{position:absolute;left:50%;bottom:90px;transform:translate(-50%,20px);background:rgba(20,40,60,.88);color:#fff;border-radius:16px;padding:10px 16px;font-weight:700;opacity:0;transition:.25s;z-index:90;pointer-events:none;text-align:center;max-width:80%}
+.cl-toast.show{opacity:1;transform:translate(-50%,0)}
+.cl-sheet{position:absolute;inset:0;z-index:50;background:rgba(10,40,60,.38);display:flex;align-items:center;justify-content:center;padding:16px}
+.cl-sheet[hidden],.cl-scene[hidden],.cl-quiz[hidden],.clr-view[hidden]{display:none}
+.cl-card{position:relative;background:#fff;border-radius:24px;padding:18px 18px 16px;max-width:560px;width:100%;max-height:100%;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:clPop2 .2s}
+.cl-card.wide{max-width:760px}
+.cl-card h2{margin:0 40px 6px 0;font-size:22px;font-family:"Chalkboard SE","Comic Sans MS",cursive;color:#0f4c5c}
+.cl-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#f1f5f9;font-size:17px;font-weight:800;cursor:pointer;z-index:3}
+.cl-mut{color:#6b7280;margin:4px 0 12px;font-size:14px}
+.cl-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.cl-row.center{justify-content:center}.cl-row input{flex:1;min-width:160px;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #e5e7eb}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.cl-tile{border:0;border-radius:18px;background:#f0f7fb;padding:12px 6px;font-size:32px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.cl-tile b{font-size:13px;line-height:1.2}.cl-tile.on{background:#c9f2d7}
+.cl-stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}.cl-stk button{font-size:36px;border:0;background:#f0f7fb;border-radius:14px;padding:8px;cursor:pointer}
+.cl-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.cl-facebtn{border:0;background:#f0f7fb;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-height:92px;justify-content:flex-end}
+.cl-facebtn b{font-size:13px}
+.cl-reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.cl-regrow{display:flex;align-items:center;gap:8px;border:0;background:#f6f8fa;border-radius:14px;padding:6px 10px;cursor:pointer;text-align:left;font-size:16px}
+.cl-regrow b{flex:1}.cl-regrow.on{background:#d9f7e3}.cl-regrow.calling{box-shadow:inset 0 0 0 3px #f5c518}
+.cl-regface{width:40px;display:flex;justify-content:center}.cl-tick{font-size:20px}
+.cl-spin{position:relative;display:flex;justify-content:center}.cl-spin canvas{width:300px;height:300px;max-width:80vw;max-height:80vw}
+.cl-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:28px;color:#c0392b;z-index:2}
+.cl-spinres{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;min-height:50px}
+.cl-show{text-align:center}.cl-showp{display:inline-flex;flex-direction:column;align-items:center;position:relative;font-size:20px}
+.cl-showit{font-size:96px;animation:clWob 1.2s ease-in-out infinite alternate;margin:6px 0}
+@keyframes clWob{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.08)}}
+.cl-showtxt{font-size:20px;font-weight:700;font-family:"Chalkboard SE","Comic Sans MS",cursive}
+.cl-chart{display:flex;flex-direction:column;gap:6px}
+.cl-chrow{display:flex;align-items:center;gap:8px;background:#f6f8fa;border-radius:12px;padding:5px 10px}
+.cl-chrow b{width:70px}.cl-shellrow{flex:1;font-size:16px;letter-spacing:1px;overflow:hidden;white-space:nowrap}.cl-chrow em{font-style:normal;font-weight:800;font-size:18px}
+.cl-lessons{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cl-les{display:flex;align-items:center;gap:10px;background:#f6f8fa;border-radius:14px;padding:8px}.cl-les.cur{background:#fff5cc}
+.cl-les img,.cl-noth{width:96px;height:60px;border-radius:8px;object-fit:cover;border:2px solid #d4a531;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto}
+.cl-les .grow{flex:1;display:flex;flex-direction:column;min-width:0}.cl-les small{color:#6b7280}
+.cl-pill{background:#ffe48a;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
+.cl-scene{position:absolute;inset:0;z-index:40;overflow:hidden}
+.cl-scbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 10px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.clr-title{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;border-radius:18px;padding:8px 18px;font-weight:800;font-size:20px;font-family:"Chalkboard SE","Comic Sans MS",cursive;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:5;white-space:nowrap}
+/* reading corner */
+.cl-scene.clr{background:linear-gradient(#fbe7d0 0,#f6dcc0 60%,#c99a6b 60%,#b5865a 100%)}
+.clr-wall{position:absolute;left:0;right:0;top:0;height:60%}
+.clr-shelf{position:absolute;left:50%;transform:translateX(-50%);top:70px;width:min(94%,900px);background:#8b5a33;border-radius:14px;padding:10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.clr-row{background:#a8703f;border-radius:8px;padding:6px 8px 0;margin-bottom:8px;box-shadow:inset 0 -6px 0 #6e4425}.clr-row:last-child{margin-bottom:0}
+.clr-lab{font-size:12px;font-weight:800;color:#fff3dc}
+.clr-books{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:6px}
+.clr-book{flex:0 0 auto;width:112px;height:76px;border:0;border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px}
+.clr-book span{font-size:26px}.clr-book b{font-size:11px;line-height:1.15}
+.clr-floor{position:absolute;left:0;right:0;bottom:70px;height:34%}
+.clr-rug{position:absolute;left:8%;right:8%;bottom:4%;height:60%;border-radius:50%;background:repeating-radial-gradient(circle,#ff9ec4 0 14px,#ffd166 14px 28px,#7fd3e6 28px 42px);opacity:.75}
+.clr-bean{position:absolute;bottom:12%;width:22%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.clr-reader{position:relative;z-index:2;margin-bottom:-26px}.clr-open{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:30px}
+.clr-bag{width:110px;height:62px;border-radius:50% 50% 40% 40%;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.clr-bean b{font-size:13px;margin-top:2px}
+.clr-view{position:absolute;inset:0;background:rgba(40,20,0,.4);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.clr-pages{position:relative;background:#fffdf5;border-radius:20px;border-left:16px solid var(--bc);width:min(640px,100%);padding:20px 22px 16px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+.clr-btitle{font-weight:800;color:#8b5a33;font-family:"Chalkboard SE","Comic Sans MS",cursive}
+.clr-pic{font-size:90px;margin:8px 0}.clr-pages p{font-size:21px;line-height:1.45;font-family:Georgia,serif;margin:0 0 6px}
+/* class pet */
+.cl-scene.clpet{background:linear-gradient(#e7f6ee,#cfeadb 62%,#c9a67c 62%,#b38d63)}
+.clpet-sign{position:absolute;top:72px;left:50%;transform:translateX(-50%);background:#fff8d6;border:3px solid #f5c518;border-radius:12px;padding:5px 12px;font-weight:800;white-space:nowrap}
+.clpet-mon{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.clpet-tank{position:absolute;left:50%;transform:translateX(-50%);top:170px;width:min(86%,640px);height:min(44vh,340px);border:8px solid #6b7c8a;border-radius:16px;overflow:hidden;background:linear-gradient(#dff6ff,#9fdcf2 18%,#3fb5d8);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.clpet-water{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.4),transparent 40%)}
+.clpet-pebbles{position:absolute;left:0;right:0;bottom:0;height:34px;background:radial-gradient(circle at 10px 10px,#c9b38f 8px,transparent 9px) 0 0/22px 18px,#a68d66}
+.clpet-plant{position:absolute;bottom:20px;left:8%;font-size:64px}.clpet-plant.p2{left:auto;right:10%;font-size:54px}.clpet-rock{position:absolute;bottom:22px;left:40%;font-size:40px}
+.clpet-turtle{position:absolute;bottom:40%;font-size:64px;cursor:pointer;animation:clSwim 14s ease-in-out infinite}
+.clpet-turtle.eat{animation:clEat 1.4s}
+@keyframes clSwim{0%{left:8%;transform:scaleX(-1)}45%{left:72%;transform:scaleX(-1) translateY(-20px)}50%{left:72%;transform:scaleX(1)}95%{left:8%;transform:scaleX(1) translateY(16px)}100%{left:8%;transform:scaleX(-1)}}
+@keyframes clEat{0%,100%{transform:scale(1)}25%,75%{transform:scale(1.15) rotate(-6deg)}50%{transform:scale(1.15) rotate(6deg)}}
+.clpet-fx,.cln-fx{position:absolute;inset:0;pointer-events:none}
+.clpet-p{position:absolute;font-size:30px;opacity:0}
+.clpet-p.up{bottom:20%;animation:clUp 2.2s ease-out forwards}.clpet-p.down{top:0;animation:clDown 2.2s ease-in forwards}
+@keyframes clUp{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-180px)}}
+@keyframes clDown{0%{opacity:0}15%{opacity:1}100%{opacity:1;transform:translateY(240px) rotate(90deg)}}
+/* nursery */
+.cl-scene.cln{background:linear-gradient(#fde8f1 0,#fbe0ec 58%,#e9d5c0 58%,#dcc4a8 100%)}
+.cln-room{position:absolute;inset:0}
+.cln-cot{position:absolute;left:5%;top:90px;font-size:80px}.cln-toybox{position:absolute;right:5%;top:110px;font-size:40px;background:#ffd166;border-radius:12px;padding:6px 10px;box-shadow:0 6px 0 #d9a93a}
+.cln-mat{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;width:min(92%,760px);display:flex;justify-content:space-around;gap:6px;padding:18px 10px;border-radius:26px;background:repeating-linear-gradient(45deg,#b8e6c9 0 30px,#a6dcbb 30px 60px);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.cln-tot{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:6px 8px;border-radius:18px;background:rgba(255,255,255,.6);min-width:84px}
+.cln-tot.sel{background:#fff;box-shadow:0 0 0 3px #ff9ec4}.cln-em{font-size:56px;line-height:1}.cln-tot b{font-size:13px}
+.cln-tot.asleep .cln-em{filter:saturate(.7);transform:rotate(-12deg)}.cln-z{position:absolute;top:-6px;right:0;font-size:22px;animation:clUp 2s infinite}
+.cln-tot.rock .cln-em{animation:clRock 1s ease-in-out infinite alternate}
+@keyframes clRock{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.cln-panel{position:absolute;left:50%;top:80px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.15);width:min(80%,420px)}
+.cln-sel{font-size:64px}.cln-panel>div:last-child{flex:1}.cln-says{font-weight:700;color:#d6336c;margin:2px 0 6px}
+.cln-need{display:flex;align-items:center;gap:6px;margin:3px 0}.cln-need i{flex:1;height:10px;background:#eee;border-radius:6px;overflow:hidden}.cln-need u{display:block;height:100%;transition:width .6s}
+/* garden */
+.cl-scene.clg{background:#7cc66b}
+.clg-sky{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(#7fc8f8,#c9ecff)}
+.clg-sun{position:absolute;right:8%;top:26px;width:56px;height:56px;border-radius:50%;background:#ffd84d;box-shadow:0 0 30px #ffe98a}
+.clg-cloud{position:absolute;top:30px;font-size:50px;animation:clBoat 40s linear infinite}
+.clg-grass{position:absolute;left:0;right:0;top:42%;bottom:0;background:linear-gradient(#8bd17a,#5fb052)}
+.clg-fence{position:absolute;left:0;right:0;top:calc(42% - 40px);height:48px;background:repeating-linear-gradient(90deg,#f4e3c3 0 22px,transparent 22px 34px);border-bottom:6px solid #e6cfa3}
+.clg-tree{position:absolute;left:2%;top:calc(42% - 130px);font-size:130px}
+.clg-fl{position:absolute;top:calc(42% + 8px);font-size:30px}
+.clg-swings{position:absolute;left:8%;top:calc(42% + 40px);width:220px;height:200px;cursor:pointer;display:flex;justify-content:space-around;padding-top:14px}
+.clg-frame{position:absolute;left:0;right:0;top:0;height:14px;background:#d9534f;border-radius:7px}
+.clg-frame:before,.clg-frame:after{content:"";position:absolute;top:0;width:12px;height:196px;background:#c9302c;border-radius:6px}.clg-frame:before{left:0;transform:rotate(8deg);transform-origin:top}.clg-frame:after{right:0;transform:rotate(-8deg);transform-origin:top}
+.clg-seat{position:relative;width:76px;height:150px;border-left:2px solid #555;border-right:2px solid #555;transform-origin:top center;display:flex;align-items:flex-end;justify-content:center}
+.clg-seat:after{content:"";position:absolute;bottom:0;left:-4px;right:-4px;height:10px;background:#3b82f6;border-radius:4px}
+.clg-seat.go{animation:clSwing 2.2s ease-in-out infinite}
+@keyframes clSwing{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+.clg-swings>b,.clg-sand>b,.clg-pram>b{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.85);border-radius:10px;padding:2px 8px;font-size:13px;white-space:nowrap}
+.clg-sand{position:absolute;right:6%;top:calc(42% + 120px);width:230px;height:130px;cursor:pointer}
+.clg-pit{position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 30% 30%,#f7e3ae,#e8c77d);border:10px solid #a0703c;display:flex;align-items:center;justify-content:space-around;font-size:40px}
+.clg-castle{font-size:54px}
+.clg-in{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;gap:4px;pointer-events:none}.clg-in .clg-tot{pointer-events:auto}
+.clg-sand .clg-in{top:-36px}
+.clg-pram{position:absolute;left:40%;top:calc(42% + 150px);width:120px;height:110px;cursor:pointer;transition:left 3s ease-in-out}
+.clg-pram svg{position:absolute;bottom:0;left:0}.clg-pram .clg-in{top:-14px;left:-14px;right:auto;width:80px;z-index:2;flex-wrap:wrap}
+.clg-pram.walk{animation:clPram 6s ease-in-out}
+@keyframes clPram{0%,100%{left:40%}50%{left:68%}25%,75%{transform:translateY(-3px)}}
+.clg-lawn{position:absolute;left:20%;right:20%;bottom:90px;height:90px;display:flex;gap:10px;justify-content:center;align-items:flex-end;cursor:pointer}
+.clg-tot{display:flex;flex-direction:column;align-items:center;cursor:pointer;line-height:1}.clg-tot span{font-size:42px}.clg-tot small{font-size:11px;font-weight:800;background:rgba(255,255,255,.8);border-radius:8px;padding:1px 5px}
+.clg-tot.sel span{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 4px #ff9ec4)}
+.clg-seat .clg-tot{margin-bottom:6px}.clg-seat .clg-tot small{display:none}
+.clg-tip{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:14px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+/* playtime */
+.cl-scene.clp{background:#f2dcac}
+.clp-sky{position:absolute;left:0;right:0;top:0;height:36%;background:linear-gradient(#7fc8f8,#d4f0ff)}
+.clp-sun{position:absolute;left:10%;top:26px;width:60px;height:60px;border-radius:50%;background:#ffd84d;box-shadow:0 0 30px #ffe98a}
+.clp-gull{position:absolute;top:40px;font-size:28px;animation:clBoat 22s linear infinite}
+.clp-sea{position:absolute;left:0;right:0;top:36%;height:18%;background:linear-gradient(#2fb3d8,#7fd6ea);overflow:hidden}
+.clp-wave{position:absolute;left:-10%;right:-10%;bottom:-6px;height:24px;background:radial-gradient(circle at 20px -6px,transparent 18px,#fff 19px) 0 0/40px 24px repeat-x;opacity:.8;animation:clWaves 3s ease-in-out infinite alternate}.clp-wave.w2{bottom:14px;opacity:.4;animation-duration:4s}
+@keyframes clWaves{to{transform:translateX(40px)}}
+.clp-sand{position:absolute;left:0;right:0;top:54%;bottom:0;background:linear-gradient(#f5e0b3,#e7c88a)}
+.clp-castle{position:absolute;right:10%;top:60%;font-size:60px}.clp-um{position:absolute;left:6%;top:56%;font-size:70px}
+.clp-ball{position:absolute;left:50%;top:65%;font-size:34px;transition:left 1.6s,top 1.6s}
+.clp-kid{position:absolute;display:flex;flex-direction:column;align-items:center;transition:left 1.5s ease-in-out,top 1.5s ease-in-out;cursor:pointer;transform:translate(-50%,-50%)}
+.clp-kid b{font-size:12px;background:rgba(255,255,255,.8);border-radius:8px;padding:0 6px}.clp-kid .cl-hat{top:-12px}
+.clp-kid.jump{animation:clJump .6s}
+@keyframes clJump{40%{margin-top:-50px}}
+/* photo day */
+.cl-scene.clph{background:radial-gradient(circle at 50% 40%,#6a8fc7,#2f4f86)}
+.clph-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px 20px 90px}
+.clph-photo{position:relative;background:linear-gradient(#7fa6dc,#4a6fa8);border-radius:8px;padding:24px 110px 46px 24px;transition:.4s;max-width:100%}
+.clph-photo.framed{border:16px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:rotate(-1.5deg)}
+.clph-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.clph-row+.clph-row{margin-top:6px}
+.clph-p{position:relative;display:flex;flex-direction:column;align-items:center;width:72px}.clph-p small{color:#fff;font-weight:800;font-size:11px}
+.clph-teach{position:absolute;right:14px;bottom:30px}.clph-coco{position:absolute;right:-6px;top:30px;font-size:26px}
+.clph-cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-weight:800;font-family:"Chalkboard SE","Comic Sans MS",cursive}
+.clph-count{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-size:120px;font-weight:800;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:none}.clph-count.pop{animation:clPop2 .4s}
+.clph-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.clph-flash.go{animation:clFlash .7s}
+@keyframes clFlash{0%{opacity:1}100%{opacity:0}}
+/* certificate */
+.clc-cert{position:relative;background:#fffdf3;border:10px double #d4a531;border-radius:12px;padding:22px 20px 16px;text-align:center;font-family:"Chalkboard SE","Comic Sans MS",cursive}
+.clc-corner{position:absolute;font-size:28px}.clc-corner.tl{left:6px;top:4px}.clc-corner.tr{right:6px;top:4px}.clc-corner.bl{left:6px;bottom:4px}.clc-corner.br{right:6px;bottom:4px}
+.clc-school{font-size:15px;color:#8b6b1f;font-weight:700}.clc-head{font-size:28px;font-weight:800;color:#b8860b;margin:4px 0}
+.clc-face{display:flex;justify-content:center}.clc-to{color:#6b7280}.clc-name{font-size:34px;font-weight:800;color:#d6336c}.clc-for{font-size:18px;margin-bottom:8px}
+.clc-sign{display:flex;flex-direction:column;align-items:center}.clc-sign canvas{width:280px;height:70px;border-bottom:2px solid #555;touch-action:none;background:rgba(255,255,255,.6)}
+.clc-line{font-size:13px;color:#555;margin-top:2px}
+.clc-stamp{position:absolute;right:20px;bottom:46px;width:70px;height:70px;border-radius:50%;border:3px dashed #d6336c;color:#d6336c;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);font-size:24px;line-height:1}.clc-stamp small{font-size:10px;font-weight:800}
+/* app pieces */
+.cl-homecard{background:linear-gradient(135deg,#fff8d6,#d9f4fb)}
+.clw-board{position:relative;aspect-ratio:16/10;border:8px solid #d4a531;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.clw-board img{width:100%;height:100%;object-fit:contain}
+@media (orientation:portrait){
+  .cl-mid{grid-template-columns:72px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .cl-tools{grid-row:1/3}
+  .cl-side{flex-direction:row;align-items:flex-end;gap:8px}
+  .cl-window{flex:0 0 120px;height:70px}.cl-side>#clStarBox{flex:0 0 140px}
+  .cl-front{flex:1;flex-direction:row;align-items:flex-end;margin-top:0}
+  .cl-teacher{margin:0 -20px -10px 0}.cl-desk{flex:1;max-width:240px}
+}
+@media (max-width:700px){.cl-title{font-size:15px}.cl-mid{grid-template-columns:64px minmax(0,1fr)}.cl-side{display:none}.cl-t{width:54px}.cl-nav .cl-b{padding:7px 9px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1824,6 +2060,10 @@ function itemSVG(kind, hx, hy, flip) {
   if (kind === 'bat') return `<g transform="rotate(${-14 * f} ${hx} ${hy})"><rect x="${hx - 2.4}" y="${hy - 9}" width="4.8" height="24" rx="2.2" fill="#2B3A44"/><path d="M${hx - 2},${hy + 4} l4,-2 M${hx - 2},${hy + 8} l4,-2 M${hx - 2},${hy + 12} l4,-2" stroke="#5E7D8C" stroke-width="1"/><path d="M${hx - 3.5},${hy + 15} L${hx + 3.5},${hy + 15} L${hx + 6.5},${hy + 20} L${hx + 6.5},${hy + 60} Q${hx},${hy + 64} ${hx - 6.5},${hy + 60} L${hx - 6.5},${hy + 20} Z" fill="#EFD6A4" stroke="#B88A4A" stroke-width="1"/><line x1="${hx}" y1="${hy + 22}" x2="${hx}" y2="${hy + 58}" stroke="#D8B77A" stroke-width="1.2"/></g>`;
   return '';
 }
+function lanyardSVG() {
+  const t = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="2.6" ry="2" fill="#3E9B57"/><circle cx="2.9" cy="0" r="1" fill="#6CC17E"/><path d="M-1.6,-1.6 l-.8,-.9 M1.4,-1.6 l.8,-.9 M-1.6,1.6 l-.8,.9 M1.4,1.6 l.8,.9" stroke="#6CC17E" stroke-width=".7"/></g>`;
+  return `<path d="M50,74 L57,100 M70,74 L63,100" stroke="#2BB3C0" stroke-width="3.6" stroke-linecap="round" fill="none"/>${t(52.5, 82, 74)}${t(55, 92, 74)}${t(67.5, 82, 106)}${t(65, 92, 106)}<rect x="53" y="99" width="14" height="13" rx="2" fill="#FFFFFF" stroke="#2BB3C0" stroke-width="1"/><rect x="55" y="101" width="10" height="3" rx="1" fill="#FF6FAE"/><path d="M55.5,107 h9 M55.5,109.5 h6" stroke="#9AA5B1" stroke-width=".9"/>`;
+}
 function charSVG(id, opt = {}) {
   const key = charKey(id), view = opt.view || 'full', w = opt.w || 100, p = gid('ch');
   if (key === 'sunny') return sunnySVG(view, w, p);
@@ -1832,7 +2072,7 @@ function charSVG(id, opt = {}) {
   const topFill = c.top === 'leo' ? `url(#${p}leo)` : c.top, legFill = c.legs === 'leo' ? `url(#${p}leo)` : c.legs;
   const pose = opt.pose || 'idle';
   // arms: which pose for each side
-  let L = 'down', R = 'down', itemOn = c.item ? c.itemHand : null;
+  let L = 'down', R = 'down', itemOn = c.item && !opt.noItem ? c.itemHand : null;
   const holdArm = c.item === 'bat' ? 'down' : 'hold';
   if (itemOn === 'R') R = holdArm; if (itemOn === 'L') L = holdArm;
   if (pose === 'hello') { if (itemOn === 'R') L = 'wave'; else R = 'wave'; }
@@ -1892,7 +2132,7 @@ function charSVG(id, opt = {}) {
   if (c.glasses) faceBits += `<circle cx="51" cy="49" r="8" fill="#FFFFFF" fill-opacity=".12" stroke="${c.glasses}" stroke-width="2.2"/><circle cx="69" cy="49" r="8" fill="#FFFFFF" fill-opacity=".12" stroke="${c.glasses}" stroke-width="2.2"/><path d="M58.6,48 q1.4,-1.6 2.8,0" fill="none" stroke="${c.glasses}" stroke-width="2"/><path d="M43,47 L36,45 M77,47 L84,45" stroke="${c.glasses}" stroke-width="2"/>`;
   // assemble
   const items = itemOn ? itemSVG(c.item, ...hand(itemOn), itemOn === 'L') : '';
-  const body = `${hairBack}${legs}${shoes}${torso}${c.item === 'bat' && itemOn === 'R' ? items : ''}${arm('L', L)}${arm('R', R)}${c.item === 'bat' ? '' : items}${neck}${earsBase}${face}${faceBits}${hairFront}${extras}`;
+  const body = `${hairBack}${legs}${shoes}${torso}${c.item === 'bat' && itemOn === 'R' ? items : ''}${arm('L', L)}${arm('R', R)}${c.item === 'bat' ? '' : items}${neck}${opt.lanyard ? lanyardSVG() : ''}${earsBase}${face}${faceBits}${hairFront}${extras}`;
   const vb = view === 'head' ? (c.hair === 'claw' ? '14 4 92 92' : '14 8 92 92') : '0 0 120 196';
   const h = view === 'head' ? w : Math.round(w * 196 / 120);
   return `<svg viewBox="${vb}" width="${w}" height="${h}" role="img" aria-label="${esc(nameOf(id))}" style="display:block;overflow:${view === 'head' ? 'hidden' : 'visible'}">${leo ? `<defs>${leoPattern(p)}</defs>` : ''}${body}</svg>`;
@@ -2010,7 +2250,7 @@ function eventRow(e, d) {
 }
 
 /* ===== Views ===== */
-const TITLES = { games:'Games', bedtime:'Bedtime story', tank:'My fish tank', brush:'Brushing teeth', tasks:'Tasks', family:'The family', chat:'Family chat', votes:'Family votes', home:'', chores:'Chores', pet:'', calendar:'Calendar', more:'More', feel:'How am I feeling?', calm:'Calm down', collection:'My collection', rewards:'Rewards shop', badges:'Badges', lists:'Lists', list:'List', contacts:'Contacts', sunny:'Sunny', diary:'My diary', homework:'Homework', notices:'Noticeboard', meals:'Meals', challenges:'Sister challenges', todo:'Our to-do list', summary:'Weekly summary', settings:'Settings', kid:'' };
+const TITLES = { classwatch:"Ginnie's classroom", games:'Games', bedtime:'Bedtime story', tank:'My fish tank', brush:'Brushing teeth', tasks:'Tasks', family:'The family', chat:'Family chat', votes:'Family votes', home:'', chores:'Chores', pet:'', calendar:'Calendar', more:'More', feel:'How am I feeling?', calm:'Calm down', collection:'My collection', rewards:'Rewards shop', badges:'Badges', lists:'Lists', list:'List', contacts:'Contacts', sunny:'Sunny', diary:'My diary', homework:'Homework', notices:'Noticeboard', meals:'Meals', challenges:'Sister challenges', todo:'Our to-do list', summary:'Weekly summary', settings:'Settings', kid:'' };
 const V = {};
 
 V.home = () => isKid() ? kidHome() : parentHome();
@@ -2021,7 +2261,7 @@ function kidHome() {
   const used = minutesUsedToday(me.id), cd = choresDoneToday(me.id);
   const ban = activeBan(me.id), fl = freeLeft(me.id);
   let h = countdownRow() + `<div class="card hero" style="padding:12px">${surferSVG(me)}<div class="hero-chips"><div><b>${bal}</b><span>points</span></div><div><b>${ban ? '✕' : fl.length}<small style="font-size:14px"> left</small></b><span>iPad sessions</span></div><div><b>${cd.done}<small style="font-size:14px">/${cd.total}</small></b><span>chores</span></div></div></div>`;
-  h += pingCard() + helloCard();
+  h += pingCard() + helloCard() + (design() === 'ginny' ? classCard() : classLiveCard());
   if (run) h += `<div class="card center"><h3>${design() === 'fern' ? 'Shot clock' : 'iPad time left'}</h3>${design() === 'fern' ? `<div style="background:#111;color:#FF3B30;border-radius:16px;padding:6px;font-family:'Courier New',monospace" class="timer" data-end="${endOf(run)}">--:--</div>` : `<div class="timer" data-end="${endOf(run)}">--:--</div>`}<div class="grid2"><button class="btn" data-act="pauseIpad" data-id="${run.id}">${ic('pause', 'fill')} Pause</button><button class="btn sec" data-act="stopIpad" data-id="${run.id}">I've finished</button></div><p class="muted" style="margin:8px 0 0">Pause keeps the rest for later today.</p></div>`;
   else if (pausedSession(me.id) && !activeBan(me.id)) { const ps = pausedSession(me.id); h += `<div class="card center"><h3>iPad paused</h3><div class="timer" style="opacity:.55">${fmtLeft(ps.data.remainSec)}</div><p class="muted">You've got ${fmtLeft(ps.data.remainSec)} left of this session. Carry on whenever you like today.</p><button class="btn big" data-act="resumeIpad" data-id="${ps.id}">${ic('play_arrow', 'fill')} Carry on</button></div>`; }
   else if (ban) h += `<div class="card">${banStamp(ban)}</div>`;
@@ -2139,7 +2379,7 @@ function waitingItems() {
   return { n: pi.length + pe.length + pm.length + pc.length + pr.length + pcd.length + ptd.length, html: h };
 }
 function parentHome() {
-  let h = pingCard() + familyCard() + weatherCard() + countdownRow() + chatCard() + votesCard();
+  let h = pingCard() + classLiveCard() + familyCard() + weatherCard() + countdownRow() + chatCard() + votesCard();
   const w = waitingItems();
   if (w.n) h += `<div class="card tap" data-act="go" data-v="tasks">${secH('notifications_active', 'amber', 'Waiting for you', `<span class="pill warn">${w.n}</span>${ic('chevron_right', 'chev')}`)}<div class="muted">Tap to see and approve them in Tasks.</div></div>`;
   h += streakCard();
@@ -2241,8 +2481,8 @@ V.pet = () => {
   const acts = d === 'fern'
     ? place ? [['games','🎮 Games'],['explore','🗺️ Go somewhere else'],place.act,['flies','🪰 Catch bugs'],['friends','🦎 Invite friends'],['race','🏁 Race your cars'],['trick','⭐ Practise trick']]
     : [['games','🎮 Games'],['mist','💦 Mist tank'],['fruit','🍑 Feed fruit'],['flies','🪰 Let flies in'],['climb','🌿 Climb branch'],...TANK_DECOR.filter(t => earned(me.id) >= t.at && TANK_FUN[t.name] && TANK_FUN[t.name][0]).map(t => ['go' + t.name, TANK_FUN[t.name][0]]),['hand','✋ Sit on my hand'],['explore','🗺️ Go exploring'],['friends','🦎 Invite friends'],['race','🏁 Race your cars'],['trick','⭐ Practise trick']]
-    : garden ? [['games','🎮 Games'],['bedtime','🌙 Bedtime story'],['inside','🏠 Go back inside'],['worms','🪱 Worms'],['friends','🐦 Invite friends'],['adventure','🪽 Fly to the forest & beach'],['whistle','🎵 Whistle a tune'],['trick','⭐ Practise trick']]
-    : [...(p.babies ? [['chicks','🍼 Feed the chicks']] : []),['games','🎮 Games'],['bedtime','🌙 Bedtime story'],['water','💧 Fresh water'],['worms','🪱 Worms'],[p.out ? 'cage' : 'out', p.out ? '🏠 Back in cage' : '🕊️ Let her out'],['garden','🌳 Out in the garden'],['friends','🐦 Invite friends'],['adventure','🪽 Big adventure'],...(earned(me.id) >= CAGE_DECOR.find(t => t.k === 'swing').at ? [['swing','🪢 Swing']] : []),['whistle','🎵 Whistle a tune'],['trick','⭐ Practise trick']];
+    : garden ? [['classroom','🏫 Teach my class'],['games','🎮 Games'],['bedtime','🌙 Bedtime story'],['inside','🏠 Go back inside'],['worms','🪱 Worms'],['friends','🐦 Invite friends'],['adventure','🪽 Fly to the forest & beach'],['whistle','🎵 Whistle a tune'],['trick','⭐ Practise trick']]
+    : [...(p.babies ? [['chicks','🍼 Feed the chicks']] : []),['classroom','🏫 Teach my class'],['games','🎮 Games'],['bedtime','🌙 Bedtime story'],['water','💧 Fresh water'],['worms','🪱 Worms'],[p.out ? 'cage' : 'out', p.out ? '🏠 Back in cage' : '🕊️ Let her out'],['garden','🌳 Out in the garden'],['friends','🐦 Invite friends'],['adventure','🪽 Big adventure'],...(earned(me.id) >= CAGE_DECOR.find(t => t.k === 'swing').at ? [['swing','🪢 Swing']] : []),['whistle','🎵 Whistle a tune'],['trick','⭐ Practise trick']];
   const hint = learned.length ? (show ? `Tap a trick around the edge to watch ${pet.name} do it.` : 'Trick buttons hidden.') : `Learn a trick and it will appear around the edge.`;
   let h = `<div class="pet-wrap"><div class="pet-main"><div class="pet-top"><div class="card" style="padding:12px 12px 10px"><div class="sec-h" style="margin-bottom:8px"><span class="chip c-${d === 'fern' ? 'green' : 'blue'}">${ic(d === 'fern' ? 'eco' : 'flutter_dash', 'fill')}</span><h3>${pet.name}</h3>${learned.length ? `<button class="btn sec small" data-act="toggleTricks">${ic(show ? 'visibility_off' : 'visibility')} ${show ? 'Hide tricks' : 'Show tricks'}</button>` : ''}</div>
     <div class="stage">${scene}${ring}</div><div class="pet-acts">${acts.map(([a2, t]) => `<button class="btn sec" data-act="pet" data-x="${a2}">${t}</button>`).join('')}</div></div></div></div><div class="pet-side"><div class="card"><div class="stage-hint" style="margin-top:0">${hint}<br>Tap ${pet.name} to say hi, stroke her for a cuddle, or tap anywhere to send her there.</div>
@@ -2636,6 +2876,7 @@ async function petAction(a) {
   if (a === 'explore') { openModal(exploreSheet()); return; }
   if (a === 'bedtime') { A.bedtime(); return; }
   if (a === 'games') { A.games(); return; }
+  if (a === 'classroom') { openClass(); return; }
   if (a === 'chicks') { if (p.out) return toast('The chicks are in the cage. Put Coco back in first!'); feedChicks(); return; }
   if (a === 'race') { openModal(raceSheet()); return; }
   if (['bask', 'log', 'splash', 'treasure'].includes(a)) { placeFun(a); return; }
@@ -2778,11 +3019,11 @@ V.more = () => {
   const row = (v, icon, col, name, sub = '') => `<button class="gi" data-act="go" data-v="${v}"><span class="chip c-${col}">${ic(icon, 'fill')}</span><div class="grow">${name}${sub ? `<div class="muted">${sub}</div>` : ''}</div>${ic('chevron_right', 'chev')}</button>`;
   if (isKid()) {
     const fern = design() === 'fern', rw = goalReward(me.id);
-    return `<div class="group-label">Me</div><div class="group">${row('games', 'sports_esports', 'orange', 'Games', 'Surfing, treat catch and bubble pop')}${design() === 'ginny' ? row('bedtime', 'bedtime', 'indigo', 'Bedtime story', 'Coco reads you a story') : ''}${row('tank', 'set_meal', 'teal', 'My fish tank', 'Tropical reef with 18 fish')}${row('collection', fern ? 'sports_motorsports' : 'flutter_dash', 'blue', fern ? 'My race cars' : 'My birds', `${unlockedCount(me.id, (fern ? CARS : BIRDS).length)} collected`)}<button class="gi" data-act="howItWorks"><span class="chip c-teal">${ic('record_voice_over', 'fill')}</span><div class="grow">How it works<div class="muted">Points, iPad time and rewards, read aloud</div></div>${ic('chevron_right', 'chev')}</button>${row('rewards', 'redeem', 'purple', 'Rewards shop', rw ? 'Saving for ' + esc(rw.data.name) : 'Spend your points')}${row('badges', 'military_tech', 'amber', 'My badges', `${earnedBadges(me.id).length} of ${badgesFor(me.id).length}`)}${row(fern ? 'calm' : 'feel', 'waves', 'teal', fern ? 'Calm down' : 'How am I feeling?')}${row('diary', 'auto_stories', 'pink', 'My diary', 'Only you can see it')}${row('homework', 'school', 'orange', 'Homework')}</div>
+    return `<div class="group-label">Me</div><div class="group">${row('games', 'sports_esports', 'orange', 'Games', 'Surfing, treat catch and bubble pop')}${design() === 'ginny' ? `<button class="gi" data-act="classOpen"><span class="chip c-pink">${ic('school', 'fill')}</span><div class="grow">Miss Ginnie's class<div class="muted">Teach your class on your whiteboard</div></div>${ic('chevron_right', 'chev')}</button>` + row('bedtime', 'bedtime', 'indigo', 'Bedtime story', 'Coco reads you a story') : row('classwatch', 'school', 'pink', "Ginnie's classroom", classLiveOn() ? '<span class="pill ok">● Live now</span>' : 'Join her lessons')}${row('tank', 'set_meal', 'teal', 'My fish tank', 'Tropical reef with 18 fish')}${row('collection', fern ? 'sports_motorsports' : 'flutter_dash', 'blue', fern ? 'My race cars' : 'My birds', `${unlockedCount(me.id, (fern ? CARS : BIRDS).length)} collected`)}<button class="gi" data-act="howItWorks"><span class="chip c-teal">${ic('record_voice_over', 'fill')}</span><div class="grow">How it works<div class="muted">Points, iPad time and rewards, read aloud</div></div>${ic('chevron_right', 'chev')}</button>${row('rewards', 'redeem', 'purple', 'Rewards shop', rw ? 'Saving for ' + esc(rw.data.name) : 'Spend your points')}${row('badges', 'military_tech', 'amber', 'My badges', `${earnedBadges(me.id).length} of ${badgesFor(me.id).length}`)}${row(fern ? 'calm' : 'feel', 'waves', 'teal', fern ? 'Calm down' : 'How am I feeling?')}${row('diary', 'auto_stories', 'pink', 'My diary', 'Only you can see it')}${row('homework', 'school', 'orange', 'Homework')}</div>
       <div class="group-label">Family</div><div class="group">${row('votes', 'how_to_vote', 'pink', 'Family votes', openVotesForMe() ? `<span class="pill warn">${openVotesForMe()} to vote on</span>` : 'Decide together')}${row('sunny', 'pets', 'amber', 'Sunny')}${row('challenges', 'handshake', 'green', 'Sister challenges')}${row('meals', 'restaurant', 'orange', 'Meals')}${row('lists', 'checklist', 'teal', 'Lists')}${row('notices', 'push_pin', 'red', 'Noticeboard')}${row('contacts', 'contacts', 'blue', 'Contacts')}</div>`;
   }
   const pr = K('redeem').filter(r => r.data.status === 'pending').length;
-  return `<div class="group-label">Relax</div><div class="group">${row('tank', 'set_meal', 'teal', 'My fish tank', 'Tropical reef with 18 fish')}</div><div class="group-label">Rewards</div><div class="group">${row('rewards', 'redeem', 'purple', 'Rewards shop', pr ? `<span class="pill warn">${pr} waiting</span>` : 'Things the girls can spend points on')}${row('badges', 'military_tech', 'amber', 'Badges')}${row('challenges', 'handshake', 'green', 'Sister challenges')}</div>
+  return `<div class="group-label">Relax</div><div class="group">${row('tank', 'set_meal', 'teal', 'My fish tank', 'Tropical reef with 18 fish')}${row('classwatch', 'school', 'pink', "Ginnie's classroom", classLiveOn() ? '<span class="pill ok">● Live now</span>' : 'Join her lessons from your phone')}</div><div class="group-label">Rewards</div><div class="group">${row('rewards', 'redeem', 'purple', 'Rewards shop', pr ? `<span class="pill warn">${pr} waiting</span>` : 'Things the girls can spend points on')}${row('badges', 'military_tech', 'amber', 'Badges')}${row('challenges', 'handshake', 'green', 'Sister challenges')}</div>
     <div class="group-label">Family</div><div class="group">${row('votes', 'how_to_vote', 'pink', 'Family votes', openVotesForMe() ? `<span class="pill warn">${openVotesForMe()} to vote on</span>` : 'Decide together')}${row('sunny', 'pets', 'amber', 'Sunny')}${row('meals', 'restaurant', 'orange', 'Meals')}${row('lists', 'checklist', 'teal', 'Lists', 'Packing, gifts and more')}${row('todo', 'task', 'blue', 'Our to-do list')}${row('notices', 'push_pin', 'red', 'Noticeboard')}${row('contacts', 'contacts', 'blue', 'Contacts')}</div>
     <div class="group-label">Insights</div><div class="group">${row('summary', 'insights', 'pink', 'Weekly summary')}</div>
     <div class="group-label">App</div><div class="group">${row('settings', 'settings', 'slate', 'Settings')}</div>`;
@@ -3051,6 +3292,7 @@ function render() {
   if (view === 'tank') mountReef();
   if (view === 'calendar') mountCalendar();
   if (view === 'chat') mountChat();
+  if (view === 'classwatch') mountClassWatch(); else if (clw) clwStop();
   updateChatBadge();
   if ($('#wx')) loadWeather();
   tickTimers();
@@ -3073,6 +3315,7 @@ function go(v, p = null) { if (view === 'brush' && v !== 'brush') { brushStop();
 function checkPopups() {
   if ($('#modal').innerHTML || !me || frozenMe()) return;
   if (checkBadges()) return;
+  if (classLivePopup()) return;
   if (isKid() && calmTracked(me)) { const qd = toldQuestionDay(), key = 'familyapp-toldasked-' + me.id + '-' + qd; if (qd && !lsGet(key) && (calmEntry(me.id, qd) || !calmQuestionDay())) { lsSet(key, '1'); openModal(`<div class="center"><div style="font-size:54px">🫡</div><h2 style="margin:6px 0">One more, ${esc(me.name)}!</h2></div>${toldAskHtml(qd)}<button class="btn sec big mt" data-act="close">Ask me later</button>`); return; } }
   if (isKid() && calmTracked(me)) { const qd = calmQuestionDay(), key = 'familyapp-calmasked-' + me.id + '-' + qd; if (qd && !lsGet(key)) { lsSet(key, '1'); openModal(`<div class="center"><div style="font-size:54px">${chk(me).icon}</div><h2 style="margin:6px 0">How was ${qd === today() ? 'today' : 'yesterday'}, ${esc(me.name)}?</h2></div>${calmAskHtml(qd)}<button class="btn sec big mt" data-act="close">Ask me later</button>`); return; } }
   if (isKid()) {
@@ -5754,6 +5997,688 @@ A.closePoll = async el => {
 };
 A.pollToCal = async el => { const p = items.find(i => i.id === el.dataset.id), r = pollResults(p); await add('event', { title: r.leaders.map(l => l.text).join(' or '), date: p.data.date, time: '', who: 'all', type: 'event', repeat: '', notes: 'Chosen in a family vote: ' + p.data.question, status: 'approved' }, me.id, { silent: true }); await upd(p.id, { addedToCal: true }); toast('Added to the calendar'); };
 }
+
+/* ===== Miss Ginnie's and Coco's Class: teacher whiteboard, pupils and corners ===== */
+const CL = { W: 1600, H: 1000 };
+let cl = null, clw = null;
+const CL_PUPILS = [
+  { id: 'ruby', name: 'Ruby', t: 'kid', skin: '#F2C9A0', hair: '#8B4A2B', style: 'pig', top: '#FF8FB1' },
+  { id: 'ollie', name: 'Ollie', t: 'kid', skin: '#F6D3B3', hair: '#E3B54A', style: 'short', top: '#5DADE2' },
+  { id: 'maya', name: 'Maya', t: 'kid', skin: '#A86B45', hair: '#2B1A12', style: 'curly', top: '#F7DC6F' },
+  { id: 'alfie', name: 'Alfie', t: 'kid', skin: '#F4CFAE', hair: '#C8642E', style: 'spiky', top: '#58D68D' },
+  { id: 'isla', name: 'Isla', t: 'kid', skin: '#F3D0B0', hair: '#F2CF63', style: 'long', top: '#BB8FCE' },
+  { id: 'leo', name: 'Leo', t: 'kid', skin: '#7A4A2E', hair: '#1A1210', style: 'short', top: '#F5B041' },
+  { id: 'kiwi', name: 'Kiwi', t: 'bird', e: '🦜' },
+  { id: 'pip', name: 'Pip', t: 'bird', e: '🐦' },
+  { id: 'hoot', name: 'Hoot', t: 'bird', e: '🦉' },
+  { id: 'pingu', name: 'Pingu', t: 'bird', e: '🐧' },
+  { id: 'dot', name: 'Dot', t: 'bird', e: '🐤' },
+  { id: 'sunny', name: 'Sunny', t: 'dog' }
+];
+const CL_SUBJ = { blank: ['✏️', 'Whiteboard', '#6B7A8F'], maths: ['➗', 'Maths', '#2E86C1'], spelling: ['🔤', 'Spelling', '#C0392B'], english: ['📝', 'English', '#8E44AD'], reading: ['📖', 'Reading', '#27AE60'], re: ['🕊️', 'RE', '#D68910'], art: ['🎨', 'Art', '#E84393'] };
+const CL_COLORS = ['#1F2A44', '#E53935', '#1E88E5', '#43A047', '#8E24AA', '#FF4FA3', '#FB8C00', '#FFD600'];
+const CL_STICKERS = ['🐚', '⭐', '🌟', '🐢', '🦜', '💯', '✅', '😀', '❤️', '🏄‍♀️', '🏏', '🦀', '🐠', '🌈', '👍', '🎉'];
+const CL_HATS = ['🎩', '👑', '🧢', '🎓', '🤠', '🎉', '👒', '⛑️', '🎀', '🪅', '🥳', '🧁'];
+const CL_ANS = {
+  maths: { ok: ['Is it 10?', "I think it's 7!", 'Twelve!', 'Is the answer 5?', "It's 20, Miss Ginnie!", 'Three add three is six!'], silly: ['A million and three!', 'Banana?', 'Seventy-eleven!', 'I counted my toes and got 11!', 'Is it a triangle?', 'Infinity plus one!'] },
+  spelling: { ok: ['C, A, T. Cat!', 'B, I, R, D. Bird!', 'S, H, E, L, L. Shell!', 'It has a silent E!', 'W, A, V, E. Wave!'], silly: ['S, S, S, S, S!', 'Is it spelt with a Q?', 'I spelt it backwards!', 'K, A, T... is that right?', 'Zzz... sorry, I was sleepy!'] },
+  english: { ok: ["That's a noun!", 'You need a full stop at the end!', "It's an adjective, a describing word!", 'Names need a capital letter!'], silly: ['Is a verb a kind of vegetable?', 'Full stops go at the start!', 'My favourite word is wibble!'] },
+  reading: { ok: ['The turtle swam home!', 'I think the girl was really brave.', 'It happened at the beach!', 'The main character is Coco!'], silly: ['I read it upside down!', 'Was there a dragon in it?', 'I fell asleep on page two!'] },
+  re: { ok: ['We should be kind to everyone.', "It's about sharing!", 'We treat others how we want to be treated.', 'Saying thank you is important!'], silly: ['Is it about sandwiches?', "I think it's about Sunny!"] },
+  art: { ok: ['Blue and yellow make green!', 'Red and white make pink!', 'I drew a turtle!', 'Red and orange are warm colours!'], silly: ['I painted my nose!', 'Purple and purple make... more purple!', 'I drew a cat but it looks like a potato!'] },
+  blank: { ok: ['I know, I know! Is it this one?', 'I think I know the answer!', 'Is it the first one?'], silly: ['I forgot the question!', 'Can I go to the toilet?', 'Is it home time yet?'] }
+};
+const CL_BIRD = ['Tweet tweet! That means yes!', 'Squawk! Is it seven?', 'Chirp chirp! I know, I know!', "Hoot! I think it's twelve!", 'Cheep! Can I have a worm?'];
+const CL_DOG = ["Woof! Woof! Woof! That's three!", 'Woof! Can we play ball?', "Ruff! I think it's... sausages!"];
+const CL_SHOW = { ruby: ['🐚', 'my shell collection. This pink one is my favourite!'], ollie: ['🏏', 'my cricket bat. I hit a six with it!'], maya: ['🐢', 'my toy turtle. His name is Mr Snappy!'], alfie: ['🦕', 'a real fossil I found on the beach!'], isla: ['🏄‍♀️', 'a picture of me surfing a big wave!'], leo: ['🥇', 'my swimming medal!'], kiwi: ['🔔', 'my shiny bell. Ding ding!'], pip: ['🪱', 'a juicy worm. Does anyone want some?'], hoot: ['📚', 'my favourite book about the moon.'], pingu: ['🐟', 'a fish I caught all by myself!'], dot: ['🪶', 'my fluffiest feather.'], sunny: ['🎾', 'my tennis ball! Can someone throw it? Woof!'] };
+const CL_AWARDS = ['Star Pupil', 'Super Speller', 'Maths Whizz', 'Brilliant Reader', 'Amazing Artist', 'Kindest Classmate', 'Best Effort', 'RE Superstar', 'Best Listener', 'Fantastic Friend'];
+const CL_BOOKS = [
+  { t: "Coco's Big Day", k: 'Bird books', c: '#F8C8D8', e: '🦜', p: [['🦜', 'Coco woke up early and fluffed her grey feathers. "Today is a big day," she chirped. "Today I help Miss Ginnie teach the class!"'], ['🔔', 'Coco rang the bell with her beak. Ding ding! All the pupils sat down at their desks, and Sunny wagged his tail at the back.'], ['🐚', 'Every time someone gave a good answer, Coco flew over with a shiny shell sticker. Soon the whole class was smiling.'], ['🌙', 'At home time, Coco was very sleepy. "Best day ever," she whispered, and tucked her head under her wing. The end.']] },
+  { t: 'The Robin Who Sang at Night', k: 'Bird books', c: '#F5B7A1', e: '🐦', p: [['🐦', 'Pip the robin lived in a tree next to a bright street lamp. Every night, the lamp made Pip think it was morning, so he sang and sang.'], ['🦉', '"Who is singing in the dark?" hooted an owl called Hoot. "It\'s me," said Pip. "Isn\'t it morning?" Hoot laughed a gentle laugh.'], ['🌟', '"That is the street lamp, not the sun," said Hoot. "Look up, and you can see the stars." Pip had never noticed the stars before.'], ['🎶', 'From then on, Pip sang in the morning, and at night he sat with Hoot and counted stars until he fell asleep. The end.']] },
+  { t: 'Amazing Bird Facts', k: 'Bird books', c: '#C9E4F5', e: '🦉', p: [['🐧', "Penguins are birds, but they can't fly. Instead, they are brilliant swimmers and use their wings like flippers."], ['🦜', 'Cockatiels like Coco come from Australia. They can whistle tunes, and they raise their crest when they are excited.'], ['🐦', 'Hummingbirds are so tiny and quick that they can even fly backwards!'], ['🦉', "Owls can turn their heads a very long way round to look behind them, because their eyes can't move."]] },
+  { t: 'Ginnie and the Giant Wave', k: 'Surfing stories', c: '#AEE3F0', e: '🏄‍♀️', p: [['🏖️', 'One sunny morning, Ginnie carried her surfboard down to the beach. The sea sparkled, and the waves rolled in, one after another.'], ['🌊', 'Then she saw it: the biggest wave of the day! Ginnie paddled hard with her arms. "I can do this," she said to herself.'], ['🏄‍♀️', 'She jumped up onto her board at just the right moment. Whoosh! She rode the wave all the way to the shore.'], ['🎉', 'Everyone on the beach cheered, and Sunny barked and ran in circles. Ginnie grinned. "Again!" she shouted. The end.']] },
+  { t: 'The Turtle Who Learned to Surf', k: 'Surfing stories', c: '#B8E6C9', e: '🐢', p: [['🐢', 'Shelly was a small sea turtle who watched the surfers every day. "I wish I could surf too," she sighed.'], ['🏄', 'A kind surfer girl saw her and found a tiny piece of driftwood. "Here," she said. "This can be your surfboard!"'], ['🌊', 'Shelly wobbled and fell off. She wobbled and fell off again. But she kept trying, and on the tenth try she stayed on!'], ['🌈', 'Now Shelly surfs every morning, and all the little fish come to watch. "Never give up," she tells them. The end.']] },
+  { t: 'The Shell Princess', k: 'Fairy tales', c: '#E8D5F5', e: '👸', p: [['🏰', 'Once upon a time, a princess lived in a castle made of shells beside the sea. She collected one new shell every day.'], ['🦀', 'One day, a little crab came to the castle crying. "A storm has washed away my home," he sobbed.'], ['🐚', 'The princess picked the prettiest shell from her collection and gave it to him. "This can be your new home," she said.'], ['💖', 'The crab was so happy that he told every creature in the sea how kind she was. And they all lived happily ever after. The end.']] },
+  { t: "The Mermaid's Lost Comb", k: 'Fairy tales', c: '#FDE2B8', e: '🧜‍♀️', p: [['🧜‍♀️', 'Marina the mermaid had a golden comb that made her hair shine. One morning, it was gone!'], ['🐠', 'She asked the fish, and the fish said, "Ask the octopus!" She asked the octopus, and he said, "Ask the seagull!"'], ['🪶', 'The seagull flapped down with something shiny in its beak. "I found this on a rock," it squawked. It was the golden comb!'], ['✨', 'Marina thanked the seagull with a big hug, and from that day on they were best friends. The end.']] },
+  { t: 'The Three Little Puffins', k: 'Fairy tales', c: '#FFD0D0', e: '🏝️', p: [['🏝️', 'Three little puffins wanted to build homes on a windy island. The first puffin built his home out of seaweed.'], ['🪵', 'The second built hers out of driftwood. The third little puffin dug a cosy burrow deep in the ground.'], ['🌬️', 'Along came a big, blustery wind. It blew away the seaweed home, and it blew away the driftwood home!'], ['🏡', "But it couldn't blow away the burrow. All three puffins squeezed in together, safe and warm. The end."]] }
+];
+const CL_RHYMES = [
+  ['⭐', 'Twinkle, twinkle, little star, how I wonder what you are. Up above the world so high, like a diamond in the sky.'],
+  ['🥚', "Humpty Dumpty sat on a wall. Humpty Dumpty had a great fall. All the king's horses and all the king's men couldn't put Humpty together again."],
+  ['🐄', 'Hey diddle diddle, the cat and the fiddle, the cow jumped over the moon. The little dog laughed to see such fun, and the dish ran away with the spoon.'],
+  ['🚣', 'Row, row, row your boat, gently down the stream. Merrily, merrily, merrily, merrily, life is but a dream.']
+];
+const CL_TOTS = [
+  { id: 'rosie', name: 'Baby Rosie', e: '👶🏼', baby: true },
+  { id: 'teddy', name: 'Baby Teddy', e: '👶🏽', baby: true },
+  { id: 'milo', name: 'Milo', e: '🧒🏼' },
+  { id: 'daisy', name: 'Daisy', e: '👧🏾' }
+];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+/* data: small shared state in Supabase, lessons on this iPad */
+function clGinnieId() { if (isKid() && design() === 'ginny') return me.id; return (members.find(m => m.design === 'ginny') || me).id; }
+function clItem() { const g = clGinnieId(); return K('classroom').find(i => i.owner === g); }
+function clData() { return clItem()?.data || {}; }
+async function clSave(patch) { const it = clItem(); if (it) await upd(it.id, patch, { silent: true }); else await add('classroom', patch, clGinnieId(), { silent: true }); }
+const clDB = (() => {
+  let p;
+  const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('ginnie-classroom', 1); r.onupgradeneeded = () => r.result.createObjectStore('lessons', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('lessons', mode); const r = fn(t.objectStore('lessons')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); };
+  return { put: l => tx('readwrite', s => s.put(l)), get: id => tx('readonly', s => s.get(id)), all: () => tx('readonly', s => s.getAll()), del: id => tx('readwrite', s => s.delete(id)) };
+})();
+
+/* sounds and voices */
+function clNoise(t0, d, vol = .25) { const a = audio(); if (!a) return; const n = Math.floor(a.sampleRate * d), b = a.createBuffer(1, n, a.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = a.createBufferSource(), g = a.createGain(); g.gain.value = vol; s.buffer = b; s.connect(g).connect(a.destination); s.start(a.currentTime + t0); }
+function clBell() { for (let i = 0; i < 12; i++) { tone(i % 2 ? 1568 : 1318, i * .09, .14, 'triangle', .08); tone(2637, i * .09, .06, 'sine', .025); } }
+function clChirp() { tone(2300, 0, .07, 'sine', .1); tone(3000, .08, .07, 'sine', .1); tone(2600, .17, .12, 'sine', .1); }
+function clWrong() { tone(330, 0, .2, 'triangle', .08); tone(262, .18, .3, 'triangle', .08); }
+function clClap() { for (let i = 0; i < 18; i++) clNoise(i * .11 + Math.random() * .05, .06, .3); }
+function clPopS() { tone(880, 0, .07, 'sine', .1); tone(1320, .05, .08, 'sine', .08); }
+function clLullaby() { [261, 261, 392, 392, 440, 440, 392, 349, 349, 330, 330, 294, 294, 261].forEach((f, i) => tone(f, i * .42 + (i === 6 || i === 13 ? .1 : 0), i === 6 || i === 13 ? .8 : .4, 'sine', .07)); }
+function clSay(text, who = 'kid', cancel) {
+  if (!cl || !cl.sound || !('speechSynthesis' in window)) return;
+  try {
+    if (cancel) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu, ''));
+    const v = speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang)); if (v) u.voice = v; u.lang = 'en-GB';
+    const P = { kid: [1.5, 1.05], bird: [1.95, 1.15], dog: [.6, .95], teacher: [1.15, .95], book: [1.05, .88], coco: [2, 1.2], guest: [1, 1] }[who] || [1, 1];
+    u.pitch = P[0]; u.rate = P[1]; speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const clVoice = p => p.t === 'bird' ? 'bird' : p.t === 'dog' ? 'dog' : p.t === 'guest' ? 'guest' : 'kid';
+
+/* pupils */
+function clPupils() { return [...CL_PUPILS, ...(cl ? cl.guests : [])]; }
+const clP = id => clPupils().find(p => p.id === id);
+function clKidSVG(k, w) {
+  const h = k.hair; let back = '', front = '';
+  if (k.style === 'long') back = `<path d="M12,30 Q10,9 30,8 Q50,9 48,30 L50,56 L10,56 Z" fill="${h}"/>`;
+  if (k.style === 'pig') back = `<circle cx="11" cy="33" r="7" fill="${h}"/><circle cx="49" cy="33" r="7" fill="${h}"/><circle cx="14" cy="29" r="2" fill="#FF6FAE"/><circle cx="46" cy="29" r="2" fill="#FF6FAE"/>`;
+  if (k.style === 'curly') back = Array.from({ length: 11 }, (_, i) => { const a = Math.PI * (1 + i / 10); return `<circle cx="${(30 + Math.cos(a) * 17).toFixed(1)}" cy="${(31 + Math.sin(a) * 17).toFixed(1)}" r="6.5" fill="${h}"/>`; }).join('');
+  if (k.style === 'short') front = `<path d="M14,29 Q13,12 30,12 Q47,12 46,29 Q40,20 30,21 Q20,20 14,29 Z" fill="${h}"/>`;
+  else if (k.style === 'spiky') front = `<path d="M14,28 L15,13 L21,19 L24,8 L30,16 L36,8 L39,19 L45,13 L46,28 Q30,18 14,28 Z" fill="${h}"/>`;
+  else if (k.style === 'curly') front = `<path d="M15,27 Q30,13 45,27 Q30,21 15,27 Z" fill="${h}"/>`;
+  else front = `<path d="M14,29 Q15,10 30,10 Q45,10 46,29 Q38,19 30,22 Q22,19 14,29 Z" fill="${h}"/>`;
+  return `<svg viewBox="0 0 60 62" width="${w}" height="${Math.round(w * 62 / 60)}" aria-hidden="true">${back}<path d="M10,62 Q11,48 30,47 Q49,48 50,62 Z" fill="${k.top}"/><circle cx="30" cy="32" r="16" fill="${k.skin}"/><circle cx="24" cy="32" r="2.3" fill="#2a1d14"/><circle cx="36" cy="32" r="2.3" fill="#2a1d14"/><circle cx="24.8" cy="31.2" r=".7" fill="#fff"/><circle cx="36.8" cy="31.2" r=".7" fill="#fff"/><path d="M25,39 q5,4.5 10,0" fill="none" stroke="#b5524a" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="20" cy="37" rx="3" ry="1.8" fill="#ff8a8a" opacity=".35"/><ellipse cx="40" cy="37" rx="3" ry="1.8" fill="#ff8a8a" opacity=".35"/>${front}</svg>`;
+}
+function clFace(p, w = 54) {
+  if (p.t === 'bird') return `<span class="cl-em" style="font-size:${Math.round(w * .78)}px">${p.e}</span>`;
+  if (p.t === 'dog') return charSVG('sunny', { view: 'head', w });
+  if (p.t === 'guest') return charSVG(p.mid, { view: 'head', w }) || `<span class="cl-em" style="font-size:${Math.round(w * .7)}px">🙂</span>`;
+  return clKidSVG(p, w);
+}
+function clHatsOn() { return clData().hatDay === today(); }
+function clHat(p) { if (!clHatsOn()) return ''; const i = clPupils().findIndex(x => x.id === p.id); return `<span class="cl-hat">${CL_HATS[(i < 0 ? 0 : i) % CL_HATS.length]}</span>`; }
+function clShells(id) { return (clData().stickers || {})[id] || 0; }
+function clPupilsHtml() {
+  return clPupils().map(p => `<div class="cl-pupil ${cl.hands.has(p.id) ? 'up' : ''}" data-ca="pupil" data-pid="${p.id}">${clHat(p)}<span class="cl-hand">✋</span><div class="cl-face">${clFace(p, 52)}</div><div class="cl-deskp"><span>${esc(p.name)}</span><small>🐚 ${clShells(p.id)}</small></div></div>`).join('');
+}
+function clRenderPupils() { const el = cl?.ov.querySelector('.cl-pupils'); if (el) el.innerHTML = clPupilsHtml(); }
+function clStarHtml() { const s = clData().star, p = s && s.date === today() && clP(s.pid); return p ? `<div class="cl-star"><div>🌟 Star of the Day 🌟</div><div class="cl-starp">${clFace(p, 34)}<b>${esc(p.name)}</b></div></div>` : `<div class="cl-star muted-star" data-ca="star">🌟 Star of the Day<br><small>Tap to choose</small></div>`; }
+function clRefreshSide() { const s = cl?.ov.querySelector('#clStarBox'); if (s) s.innerHTML = clStarHtml(); }
+
+/* opening the classroom */
+async function openClass() {
+  if (cl) return;
+  unlockAudio();
+  const ov = document.createElement('div'); ov.className = 'cl'; ov.id = 'cl';
+  cl = { ov, tool: 'pen', color: CL_COLORS[0], size: 1, sticker: '🐚', slides: [{ subj: 'blank', ink: null }], i: 0, undo: [], pen: false, hands: new Set(), guests: [], guestAns: {}, sound: lsGet('cl-sound') !== '0', timers: [], lesson: null, dirty: false };
+  const gid = clGinnieId(), title = "Miss Ginnie's and Coco's Class";
+  ov.innerHTML = `<div class="cl-top"><button class="cl-b" data-ca="close" aria-label="Close">✕</button><div class="cl-title">🐚 ${title} 🐢</div>
+      <button class="cl-b" data-ca="subj" id="clSubj"></button><div class="cl-nav"><button class="cl-b" data-ca="prev" aria-label="Previous slide">◀</button><span id="clNum">1/1</span><button class="cl-b" data-ca="next" aria-label="Next slide">▶</button><button class="cl-b" data-ca="newSlide">＋ Slide</button></div>
+      <button class="cl-b" data-ca="lessons">📂 Lessons</button><button class="cl-b" data-ca="sound" id="clSound" aria-label="Sound">${cl.sound ? '🔊' : '🔇'}</button></div>
+    <div class="cl-garland" aria-hidden="true">${'🐚 ⭐ 🦀 🐢 🐠 '.repeat(14)}</div>
+    <div class="cl-mid">
+      <div class="cl-tools">
+        <button class="cl-t on" data-ca="tool" data-x="pen">✏️<small>Pen</small></button>
+        <button class="cl-t" data-ca="tool" data-x="shell">🐚<small>Shell pen</small></button>
+        <button class="cl-t" data-ca="tool" data-x="glitter">✨<small>Glitter</small></button>
+        <button class="cl-t" data-ca="tool" data-x="high">🖍️<small>Highlight</small></button>
+        <button class="cl-t" data-ca="tool" data-x="rubber">${clRubberIcon()}<small>Rubber</small></button>
+        <button class="cl-t" data-ca="stickers" data-x="sticker" id="clStk">🐚<small>Stickers</small></button>
+        <div class="cl-sw">${CL_COLORS.map((c, i) => `<button data-ca="color" data-x="${c}" class="${i ? '' : 'on'}" style="background:${c}" aria-label="Colour"></button>`).join('')}</div>
+        <div class="cl-sz">${[0, 1, 2].map(i => `<button data-ca="size" data-x="${i}" class="${i === 1 ? 'on' : ''}" aria-label="Size"><i style="width:${5 + i * 5}px;height:${5 + i * 5}px"></i></button>`).join('')}</div>
+        <button class="cl-t" data-ca="undo">↩️<small>Undo</small></button>
+        <button class="cl-t" data-ca="clear">🧽<small>Wipe</small></button>
+      </div>
+      <div class="cl-boardwrap"><div class="cl-board"><canvas class="cl-bg"></canvas><canvas class="cl-ink"></canvas><canvas class="cl-tmp"></canvas><div class="cl-quiz" hidden></div></div></div>
+      <div class="cl-side">
+        <div class="cl-window"><span class="cl-sun"></span><span class="cl-boat">⛵</span></div>
+        <div id="clStarBox">${clStarHtml()}</div>
+        <div class="cl-front"><div class="cl-teacher">${charSVG(gid, { w: 88, noItem: true, lanyard: true })}</div>
+          <div class="cl-desk"><button class="cl-bell" data-ca="bell" aria-label="Ring the bell">🔔</button><div class="cl-coco" data-ca="coco">${cocoSVG2D(58)}</div><div class="cl-plate">Miss Ginnie</div><span class="cl-apple">🍎</span></div></div>
+      </div>
+    </div>
+    <div class="cl-pupils">${''}</div>
+    <div class="cl-act">
+      <button class="cl-b" data-ca="bell">🔔 Bell</button><button class="cl-b" data-ca="ask">🙋 Ask the class</button><button class="cl-b" data-ca="reg">📋 Register</button><button class="cl-b" data-ca="spin">🎡 Spinner</button><button class="cl-b" data-ca="quiz">⏱️ Pop quiz</button><button class="cl-b" data-ca="show">🧸 Show and tell</button><button class="cl-b" data-ca="play">🏖️ Playtime</button><button class="cl-b" data-ca="live" id="clLiveBtn">📡 Teach Dad live</button><button class="cl-b gold" data-ca="menu">🏫 More…</button>
+    </div>
+    <div class="cl-sheet" hidden></div><div class="cl-scene" hidden></div><div class="cl-bubs"></div><div class="cl-toast"></div>`;
+  document.body.appendChild(ov);
+  clRenderPupils();
+  const [bg, ink, tmp] = ['.cl-bg', '.cl-ink', '.cl-tmp'].map(s => ov.querySelector(s));
+  [bg, ink, tmp].forEach(c => { c.width = CL.W; c.height = CL.H; });
+  Object.assign(cl, { bg, ink, tmp, bctx: bg.getContext('2d'), ctx: ink.getContext('2d'), tctx: tmp.getContext('2d') });
+  ink.addEventListener('pointerdown', clDown); ink.addEventListener('pointermove', clMove);
+  ink.addEventListener('pointerup', clUp); ink.addEventListener('pointercancel', clUp);
+  ink.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  ov.addEventListener('click', e => { const el = e.target.closest('[data-ca]'); if (!el || !ov.contains(el)) return; const f = CA[el.dataset.ca]; if (!f) return; e.preventDefault(); e.stopPropagation(); f(el, e); });
+  ov.addEventListener('submit', e => { const f = e.target.closest('[data-cf]'); if (!f) return; e.preventDefault(); const fn = CF[f.dataset.cf]; if (fn) fn(Object.fromEntries(new FormData(f)), f); });
+  cl.fit = () => clFit(); addEventListener('resize', cl.fit); clFit(); setTimeout(clFit, 300);
+  ov.querySelector('.cl-pupils').addEventListener('scroll', clBubClose, { passive: true });
+  // resume last lesson
+  let l = null; try { const last = lsGet('cl-last'); if (last) l = await clDB.get(last); } catch (e) {}
+  if (!cl) return;
+  if (l) { cl.lesson = l; cl.slides = l.slides && l.slides.length ? l.slides : [{ subj: 'blank', ink: null }]; } else cl.lesson = clNewLesson('blank');
+  cl.i = 0; clDraw();
+  setTimeout(() => { clBell(); clCoco(rnd(['Good morning, Miss Ginnie! 🐚', 'Hello class! Sit down please!', 'Ding ding! School time!'])); }, 400);
+}
+function clRubberIcon() { return `<svg viewBox="0 0 40 30" width="30" height="24" aria-hidden="true"><path d="M20,28 C8,28 3,20 4,13 C5,6 12,2 20,2 C28,2 35,6 36,13 C37,20 32,28 20,28 Z" fill="#FF9EC4"/><path d="M20,28 L10,6 M20,28 L15,3.5 M20,28 L20,2 M20,28 L25,3.5 M20,28 L30,6" stroke="#E5689D" stroke-width="1.6"/><rect x="4" y="17" width="32" height="5" fill="#fff" opacity=".7"/></svg>`; }
+function closeClass() {
+  if (!cl) return;
+  try { clAutosave(); } catch (e) {}
+  if (cl.live) clLiveStop();
+  cl.timers.forEach(t => clearInterval(t)); clearInterval(cl.sceneT); clearInterval(cl.quizT); clearInterval(cl.nurT);
+  try { speechSynthesis.cancel(); } catch (e) {}
+  removeEventListener('resize', cl.fit); cl.ov.remove(); cl = null;
+}
+function clFit() {
+  if (!cl) return; const wrap = cl.ov.querySelector('.cl-boardwrap'), b = cl.ov.querySelector('.cl-board'), r = wrap.getBoundingClientRect();
+  let w = r.width - 28, h = w * CL.H / CL.W; if (h > r.height - 28) { h = r.height - 28; w = h * CL.W / CL.H; }
+  b.style.width = Math.max(100, w) + 'px'; b.style.height = Math.max(62, h) + 'px';
+}
+function clToast(t) { const e = cl?.ov.querySelector('.cl-toast'); if (!e) return; e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 2400); }
+function clCoco(text) {
+  if (!cl) return; clChirp();
+  const c = cl.ov.querySelector('.cl-coco'); if (c) { c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
+  const r = c ? c.getBoundingClientRect() : { left: innerWidth - 100, top: innerHeight / 2, width: 0 };
+  clBubAt(r.left + r.width / 2, r.top - 6, `<span class="cl-cocon">Coco:</span> ${esc(text)}`, 'coco', 3200);
+  clSay(text, 'coco');
+}
+
+/* speech bubbles */
+function clBubAt(x, y, html, key, ms) {
+  const lay = cl.ov.querySelector('.cl-bubs'); lay.querySelectorAll(`[data-k="${key}"]`).forEach(b => b.remove());
+  const b = document.createElement('div'); b.className = 'cl-bub'; b.dataset.k = key; b.innerHTML = html;
+  b.style.left = Math.min(innerWidth - 130, Math.max(130, x)) + 'px'; b.style.top = Math.max(70, y) + 'px';
+  lay.appendChild(b); if (ms) setTimeout(() => b.remove(), ms); return b;
+}
+function clBubble(pid, html, ms) { const el = cl.ov.querySelector(`.cl-pupil[data-pid="${pid}"]`); if (!el) return; const r = el.getBoundingClientRect(); return clBubAt(r.left + r.width / 2, r.top - 4, html, 'p', ms); }
+function clBubClose() { cl?.ov.querySelectorAll('.cl-bub[data-k="p"]').forEach(b => b.remove()); }
+function clFly(from, to, em) {
+  if (!from || !to) return; const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'cl-fly'; s.textContent = em; s.style.left = (a.left + a.width / 2) + 'px'; s.style.top = (a.top + a.height / 2) + 'px'; cl.ov.appendChild(s);
+  requestAnimationFrame(() => requestAnimationFrame(() => { s.style.left = (b.left + b.width / 2) + 'px'; s.style.top = (b.top + b.height / 3) + 'px'; s.style.transform = 'translate(-50%,-50%) scale(1.5)'; }));
+  setTimeout(() => s.remove(), 1000);
+}
+function clConfetti() { for (let i = 0; i < 34; i++) { const s = document.createElement('span'); s.className = 'cl-conf'; s.textContent = rnd(['🐚', '⭐', '🎉', '✨', '🐢', '🌟']); s.style.left = Math.random() * 100 + '%'; s.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; s.style.animationDelay = Math.random() * .5 + 's'; cl.ov.appendChild(s); setTimeout(() => s.remove(), 4200); } }
+
+/* sheets and scenes */
+function clSheet(html, wide) { const s = cl.ov.querySelector('.cl-sheet'); s.innerHTML = `<div class="cl-card ${wide ? 'wide' : ''}"><button class="cl-x" data-ca="sheetClose" aria-label="Close">✕</button>${html}</div>`; s.hidden = false; s.onclick = e => { if (e.target === s) CA.sheetClose(); }; }
+function clScene(html, cls, buttons = []) {
+  clBubClose(); const s = cl.ov.querySelector('.cl-scene'); clearInterval(cl.sceneT); clearInterval(cl.nurT);
+  s.className = 'cl-scene ' + cls; s.innerHTML = html + `<div class="cl-scbar">${buttons.map(([t, a, x]) => `<button class="cl-b big" data-ca="${a}" ${x ? `data-x="${x}"` : ''}>${t}</button>`).join('')}<button class="cl-b big gold" data-ca="sceneClose">🏫 Back to class</button></div>`;
+  s.hidden = false;
+}
+
+/* drawing the slide */
+function clDrawBg() {
+  const c = cl.bctx, W = CL.W, H = CL.H, subj = cl.slides[cl.i].subj, S = CL_SUBJ[subj] || CL_SUBJ.blank;
+  c.setLineDash([]); c.fillStyle = subj === 'art' ? '#FFFDF6' : '#FFFFFF'; c.fillRect(0, 0, W, H);
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.42, 'rgba(214,228,240,.35)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const L = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+  c.lineWidth = 2;
+  if (subj === 'maths') { c.strokeStyle = '#D3E6F7'; for (let x = 50; x < W; x += 60) L(x, 110, x, H); for (let y = 110; y < H; y += 60) L(0, y, W, y); }
+  if (subj === 'spelling') for (let y = 150; y < H - 100; y += 150) { c.strokeStyle = '#9EC5E8'; L(40, y, W - 40, y); L(40, y + 90, W - 40, y + 90); c.strokeStyle = '#F5A3B5'; c.setLineDash([14, 12]); L(40, y + 45, W - 40, y + 45); c.setLineDash([]); }
+  if (subj === 'english') { c.strokeStyle = '#B8D4EE'; for (let y = 170; y < H - 20; y += 72) L(0, y, W, y); c.strokeStyle = '#F19CAF'; L(130, 100, 130, H); }
+  if (subj === 'reading') { c.strokeStyle = '#9FD5B3'; c.setLineDash([16, 12]); c.lineWidth = 4; c.strokeRect(180, 110, W - 360, 430); c.setLineDash([]); c.lineWidth = 2; c.fillStyle = '#CFE9D8'; c.font = '600 44px "Chalkboard SE","Comic Sans MS",cursive'; c.textAlign = 'center'; c.fillText('Draw a picture here', W / 2, 335); c.strokeStyle = '#B8D4EE'; for (let y = 620; y < H - 20; y += 80) L(60, y, W - 60, y); }
+  if (subj === 're') { const rb = ['#FF6B6B', '#FFB347', '#FFE066', '#7BD88F', '#6EC6FF', '#B39DDB']; c.lineWidth = 14; rb.forEach((col, i) => { c.strokeStyle = col; c.globalAlpha = .35; c.beginPath(); c.arc(W - 40, 40, 200 - i * 16, Math.PI / 2, Math.PI); c.stroke(); }); c.globalAlpha = 1; c.lineWidth = 2; c.strokeStyle = '#EEDDBB'; for (let y = 260; y < H - 20; y += 80) L(60, y, W - 60, y); }
+  if (subj === 'art') { c.font = '64px "Apple Color Emoji","Segoe UI Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = .5; c.fillText('🎨', W - 70, H - 60); c.globalAlpha = 1; }
+  // subject label and date
+  c.textBaseline = 'middle'; c.textAlign = 'left'; c.font = '700 40px "Chalkboard SE","Comic Sans MS",cursive'; c.fillStyle = S[2];
+  c.fillText(S[0] + ' ' + S[1], 36, 56);
+  c.textAlign = 'right'; c.fillStyle = '#7A8AA0'; c.font = '600 34px "Chalkboard SE","Comic Sans MS",cursive';
+  c.fillText(new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), W - 36, 56);
+}
+function clDraw() {
+  clDrawBg(); cl.ctx.clearRect(0, 0, CL.W, CL.H); cl.undo = []; cl.dirty = false;
+  const s = cl.slides[cl.i], S = CL_SUBJ[s.subj] || CL_SUBJ.blank;
+  if (s.ink) { const im = new Image(); const at = cl.i, sl = cl.slides; im.onload = () => { if (cl && cl.i === at && cl.slides === sl) { cl.ctx.drawImage(im, 0, 0, CL.W, CL.H); clSendBoard(); } }; im.src = s.ink; }
+  cl.ov.querySelector('#clSubj').textContent = S[0] + ' ' + S[1];
+  cl.ov.querySelector('#clNum').textContent = (cl.i + 1) + '/' + cl.slides.length;
+  clSendBoard();
+}
+function clStoreSlide() { if (cl.dirty) { cl.slides[cl.i].ink = cl.ink.toDataURL('image/png'); cl.dirty = false; } }
+function clGo(i) { if (i < 0 || i >= cl.slides.length || i === cl.i) return; clStoreSlide(); cl.i = i; clDraw(); clAutosave(); tone(700, 0, .06, 'sine', .06); }
+function clNewLesson(subj) { const S = CL_SUBJ[subj] || CL_SUBJ.blank; return { id: uid(), title: (subj === 'blank' ? 'My' : S[1]) + ' lesson, ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), created: Date.now(), updated: Date.now(), slides: [{ subj, ink: null }] }; }
+function clThumb() { const t = document.createElement('canvas'); t.width = 320; t.height = 200; const x = t.getContext('2d'); x.drawImage(cl.bg, 0, 0, 320, 200); x.drawImage(cl.ink, 0, 0, 320, 200); return t.toDataURL('image/jpeg', .7); }
+async function clAutosave() {
+  if (!cl || !cl.lesson) return; clStoreSlide();
+  const l = cl.lesson; l.slides = cl.slides; l.updated = Date.now(); if (cl.i === 0 || !l.thumb) l.thumb = clThumb();
+  try { await clDB.put(l); lsSet('cl-last', l.id); } catch (e) {}
+}
+
+/* pens */
+function clPt(e) { const r = cl.ink.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * CL.W, y: (e.clientY - r.top) / r.height * CL.H, p: e.pointerType === 'pen' ? (e.pressure || .5) : .5 }; }
+function clPushUndo() { try { cl.undo.push(cl.ctx.getImageData(0, 0, CL.W, CL.H)); if (cl.undo.length > 6) cl.undo.shift(); } catch (e) {} }
+function clDown(e) {
+  if (!cl) return;
+  if (e.pointerType === 'pen') cl.pen = true; else if (e.pointerType === 'touch' && cl.pen) return;
+  if (cl.draw) return; e.preventDefault(); clBubClose();
+  try { cl.ink.setPointerCapture(e.pointerId); } catch (er) {}
+  clPushUndo(); const pt = clPt(e);
+  if (cl.tool === 'sticker') { clStamp(pt); clStrokeEnd(); return; }
+  cl.draw = { id: e.pointerId, last: pt, dist: 0, nextShell: 20 };
+  clSeg(pt, { ...pt, x: pt.x + .1 });
+}
+function clMove(e) {
+  if (!cl || !cl.draw || e.pointerId !== cl.draw.id) return; e.preventDefault();
+  const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; for (const ev of (evs.length ? evs : [e])) { const pt = clPt(ev); clSeg(cl.draw.last, pt); cl.draw.last = pt; }
+}
+function clUp(e) {
+  if (!cl || !cl.draw || e.pointerId !== cl.draw.id) return;
+  if (cl.tool === 'high') { const c = cl.ctx; c.save(); c.globalAlpha = .4; c.globalCompositeOperation = 'multiply'; c.drawImage(cl.tmp, 0, 0); c.restore(); cl.tctx.clearRect(0, 0, CL.W, CL.H); }
+  cl.draw = null; clStrokeEnd();
+}
+function clSeg(a, b) {
+  const c = cl.ctx, base = [6, 12, 22][cl.size], pr = .45 + b.p * 1.1, d = Math.hypot(b.x - a.x, b.y - a.y);
+  const line = (ctx, w, col) => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); };
+  c.globalCompositeOperation = 'source-over';
+  if (cl.tool === 'pen') line(c, base * pr, cl.color);
+  else if (cl.tool === 'glitter') {
+    line(c, base * pr, cl.color);
+    const n = Math.max(1, Math.round(d / 6));
+    for (let k = 0; k < n; k++) { const t = Math.random(), x = a.x + (b.x - a.x) * t + (Math.random() - .5) * base * 2.6, y = a.y + (b.y - a.y) * t + (Math.random() - .5) * base * 2.6; c.fillStyle = rnd(['#FFD700', '#FFFFFF', '#FFF4B0', '#FFB6E1', '#C6F1FF']); c.beginPath(); c.arc(x, y, 1.2 + Math.random() * 2.8, 0, Math.PI * 2); c.fill(); if (Math.random() < .12) { c.font = (base * 1.4) + 'px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✦', x, y); } }
+  }
+  else if (cl.tool === 'shell') {
+    const h = (330 + cl.draw.dist * .3) % 360; line(c, base * 1.4, `hsl(${h},85%,78%)`); line(c, base * .4, 'rgba(255,255,255,.75)');
+    cl.draw.dist += d;
+    if (cl.draw.dist >= cl.draw.nextShell) { c.font = Math.round(base * 2.8) + 'px "Apple Color Emoji","Segoe UI Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🐚', b.x, b.y - base * 1.6); cl.draw.nextShell += 110; }
+  }
+  else if (cl.tool === 'high') line(cl.tctx, base * 3, cl.color === CL_COLORS[0] ? '#FFE14D' : cl.color);
+  else if (cl.tool === 'rubber') { c.globalCompositeOperation = 'destination-out'; line(c, [30, 55, 100][cl.size], '#000'); c.globalCompositeOperation = 'source-over'; }
+}
+function clStamp(pt) { const c = cl.ctx; c.globalCompositeOperation = 'source-over'; c.font = [70, 110, 170][cl.size] + 'px "Apple Color Emoji","Segoe UI Emoji",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(cl.sticker, pt.x, pt.y); clPopS(); }
+function clStrokeEnd() { cl.dirty = true; clearTimeout(cl.saveT); cl.saveT = setTimeout(clAutosave, 1800); clearTimeout(cl.liveT); cl.liveT = setTimeout(clSendBoard, 600); }
+
+/* live lesson for Dad and Mum (Supabase broadcast, or same-device tabs in demo) */
+function clChan(onMsg) {
+  try {
+    if (sb && me && me.family_id) { const ch = sb.channel('classroom-' + me.family_id, { config: { broadcast: { self: false } } }); ch.on('broadcast', { event: 'm' }, ({ payload }) => onMsg(payload)).subscribe(); return { send: p => { try { ch.send({ type: 'broadcast', event: 'm', payload: p }); } catch (e) {} }, close: () => { try { sb.removeChannel(ch); } catch (e) {} } }; }
+    if (window.BroadcastChannel) { const bc = new BroadcastChannel('familyapp-classroom'); bc.onmessage = e => onMsg(e.data); return { send: p => bc.postMessage(p), close: () => bc.close() }; }
+  } catch (e) {}
+  return { send() {}, close() {} };
+}
+function clSnap() { const t = document.createElement('canvas'); t.width = 720; t.height = 450; const x = t.getContext('2d'); x.drawImage(cl.bg, 0, 0, 720, 450); x.drawImage(cl.ink, 0, 0, 720, 450); return t.toDataURL('image/jpeg', .55); }
+function clSendBoard() { if (!cl || !cl.live) return; cl.lastSent = Date.now(); cl.live.send({ t: 'board', img: clSnap(), i: cl.i, n: cl.slides.length, subj: cl.slides[cl.i].subj }); }
+function clGuestName(mid) { const k = charKey(mid); return k === 'chris' ? 'Dad' : k === 'kerry' ? 'Mum' : nameOf(mid); }
+function clAddGuest(mid) { const id = 'g-' + mid; if (!cl.guests.find(g => g.id === id)) { cl.guests.push({ id, mid, name: clGuestName(mid), t: 'guest' }); clRenderPupils(); clCoco(clGuestName(mid) + ' has joined the class!'); } return id; }
+function clOnMsg(m) {
+  if (!cl || !m || !m.from) return;
+  if (m.t === 'join') { clAddGuest(m.from); clSendBoard(); }
+  if (m.t === 'hand') { const id = clAddGuest(m.from); cl.hands.add(id); clRenderPupils(); tone(520, 0, .12, 'sine', .06); }
+  if (m.t === 'answer') { const id = clAddGuest(m.from); cl.guestAns[id] = String(m.text || '').slice(0, 140); cl.hands.add(id); clRenderPupils(); tone(520, 0, .12, 'sine', .06); clToast(clGuestName(m.from) + ' has an answer! Tap their hand.'); }
+  if (m.t === 'here') { const id = clAddGuest(m.from); clTick(id, true); clBubble(id, 'Here, Miss Ginnie!', 2500); }
+}
+async function clLiveStart() {
+  cl.live = clChan(clOnMsg); cl.ov.querySelector('#clLiveBtn').classList.add('on'); cl.ov.querySelector('#clLiveBtn').textContent = '📡 Live: on';
+  const at = new Date().toISOString(), prev = clData().live; await clSave({ live: { on: true, at } });
+  if (!prev || !prev.ping || Date.now() - new Date(prev.ping) > 30 * 60000) { await clSave({ live: { on: true, at, ping: at } }); try { await add('msg', { text: "🐚 Miss Ginnie's class is starting! Tap More, then Ginnie's classroom, to join the lesson.", at }, me.id, { silent: true }); } catch (e) {} }
+  cl.timers.push(setInterval(() => { if (cl && cl.live && Date.now() - (cl.lastSent || 0) > 8000) clSendBoard(); }, 4000));
+  setTimeout(clSendBoard, 800);
+  clCoco('Dad and Mum can join from their phones now!');
+}
+function clLiveStop() { try { cl.live.send({ t: 'end' }); cl.live.close(); } catch (e) {} cl.live = null; clSave({ live: { on: false, at: new Date().toISOString() } }); const b = cl.ov.querySelector('#clLiveBtn'); if (b) { b.classList.remove('on'); b.textContent = '📡 Teach Dad live'; } }
+
+/* asking and marking */
+function clPickAnswer(p) { if (p.t === 'bird') return rnd(CL_BIRD); if (p.t === 'dog') return rnd(CL_DOG); const pool = CL_ANS[cl.slides[cl.i].subj] || CL_ANS.blank; return Math.random() < .6 ? rnd(pool.ok) : rnd(pool.silly); }
+function clAsk() {
+  const ps = shuffle(CL_PUPILS).slice(0, 2 + Math.floor(Math.random() * 3));
+  ps.forEach((p, i) => setTimeout(() => { if (!cl) return; cl.hands.add(p.id); clRenderPupils(); tone(500 + i * 80, 0, .12, 'sine', .05); }, i * 450));
+  setTimeout(() => clSay(rnd(['Ooh! Ooh! Me, Miss!', 'Pick me! Pick me!', 'I know!']), 'kid'), 300);
+}
+function clAnswer(pid) {
+  const p = clP(pid); if (!p) return; cl.hands.delete(pid); clRenderPupils();
+  const text = p.t === 'guest' ? (cl.guestAns[pid] || 'Erm… I put my hand up but I forgot!') : clPickAnswer(p); delete cl.guestAns[pid];
+  setTimeout(() => { clBubble(pid, `<div>${esc(text)}</div><div class="mk"><button data-ca="mark" data-p="${pid}" data-ok="1" class="ok" aria-label="Right">✔️</button><button data-ca="mark" data-p="${pid}" data-ok="0" class="no" aria-label="Wrong">✖️</button></div>`); clSay(text, clVoice(p), true); }, 30);
+}
+function clGiveShell(pid, n = 1) {
+  const st = { ...(clData().stickers || {}) }; st[pid] = (st[pid] || 0) + n; clSave({ stickers: st });
+  const to = cl.ov.querySelector(`.cl-pupil[data-pid="${pid}"]`); clFly(cl.ov.querySelector('.cl-coco'), to, '🐚');
+  setTimeout(clRenderPupils, 900);
+  const p = clP(pid); if (p && p.t === 'guest' && cl.live) cl.live.send({ t: 'shell', to: p.mid, n });
+}
+
+/* register */
+function clTick(pid, on) {
+  const d = clData(), here = new Set(d.reg && d.reg.date === today() ? d.reg.here : []);
+  if (on === undefined) on = !here.has(pid); if (on) here.add(pid); else here.delete(pid);
+  clSave({ reg: { date: today(), here: [...here] } });
+  const row = cl.ov.querySelector(`.cl-regrow[data-p="${pid}"]`); if (row) { row.classList.toggle('on', on); row.querySelector('.cl-tick').textContent = on ? '✅' : '⬜'; }
+  const n = cl.ov.querySelector('#clRegN'); if (n) n.textContent = here.size + ' here today';
+}
+function clRegHtml() {
+  const d = clData(), here = new Set(d.reg && d.reg.date === today() ? d.reg.here : []);
+  return `<h2>📋 The register</h2><p class="cl-mut">${dayLabel(today())}. Tap a name to tick them, or let Coco help you call it out.</p><div class="cl-reg">${clPupils().map(p => `<button class="cl-regrow ${here.has(p.id) ? 'on' : ''}" data-ca="regTick" data-p="${p.id}"><span class="cl-regface">${clFace(p, 38)}</span><b>${esc(p.name)}</b><span class="cl-tick">${here.has(p.id) ? '✅' : '⬜'}</span></button>`).join('')}</div><div class="cl-row"><button class="cl-b big gold" data-ca="regCall">🔊 Call the register</button><b id="clRegN">${here.size} here today</b></div>`;
+}
+function clRegCall() {
+  const ps = clPupils(), run = cl.regRun = Symbol();
+  const replies = { kid: ['Here, Miss Ginnie!', 'Here!', 'Yes, Miss Ginnie!', 'Good morning, Miss Ginnie!', 'Present!'], bird: ['Tweet! Here!', 'Squawk! Here!', 'Cheep cheep!'], dog: ['Woof!'] };
+  ps.forEach((p, i) => {
+    setTimeout(() => { if (!cl || cl.regRun !== run) return; clSay(p.name + '?', 'teacher'); const r = cl.ov.querySelector(`.cl-regrow[data-p="${p.id}"]`); if (r) { r.classList.add('calling'); r.scrollIntoView({ block: 'nearest' }); } }, i * 2600);
+    if (p.t !== 'guest') setTimeout(() => { if (!cl || cl.regRun !== run) return; clSay(rnd(replies[clVoice(p)] || replies.kid), clVoice(p)); clTick(p.id, true); const r = cl.ov.querySelector(`.cl-regrow[data-p="${p.id}"]`); if (r) r.classList.remove('calling'); }, i * 2600 + 1300);
+  });
+  setTimeout(() => { if (cl && cl.regRun === run) clCoco('Everyone is here! Well done class!'); }, ps.length * 2600 + 400);
+}
+
+/* spinner */
+function clWheel(rot) {
+  const cv = cl.ov.querySelector('#clWheel'); if (!cv) return; const x = cv.getContext('2d'), ps = clPupils(), n = ps.length, R = 150, seg = Math.PI * 2 / n;
+  const cols = ['#FFB3C7', '#FFE08A', '#A8E6CF', '#9ED8F7', '#D7B8F3', '#FFC9A3'];
+  x.clearRect(0, 0, 320, 320); x.save(); x.translate(160, 160); x.rotate(rot);
+  ps.forEach((p, i) => { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, i * seg, (i + 1) * seg); x.closePath(); x.fillStyle = cols[i % cols.length]; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 2; x.stroke(); x.save(); x.rotate(i * seg + seg / 2); x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillStyle = '#333'; x.font = '700 15px sans-serif'; x.fillText(p.name + (p.e ? ' ' + p.e : ''), R - 10, 0); x.restore(); });
+  x.restore(); x.beginPath(); x.arc(160, 160, 18, 0, Math.PI * 2); x.fillStyle = '#d4a531'; x.fill(); x.font = '20px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🐚', 160, 161);
+}
+function clSpin() {
+  if (cl.spinning) return; cl.spinning = true;
+  const ps = clPupils(), n = ps.length, seg = Math.PI * 2 / n, idx = Math.floor(Math.random() * n);
+  const start = cl.rot || 0, base = -Math.PI / 2 - (idx + .5) * seg, end = base + Math.PI * 2 * (Math.ceil((start - base) / (Math.PI * 2)) + 5), t0 = performance.now(), D = 4200;
+  let lastSeg = -1;
+  const step = now => {
+    if (!cl) return; const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); cl.rot = start + (end - start) * e; clWheel(cl.rot);
+    const s = Math.floor(((-Math.PI / 2 - cl.rot) % (Math.PI * 2) + Math.PI * 4) % (Math.PI * 2) / seg); if (s !== lastSeg) { lastSeg = s; tone(1200, 0, .03, 'square', .03); }
+    if (k < 1) requestAnimationFrame(step);
+    else { cl.spinning = false; const p = ps[idx]; const r = cl.ov.querySelector('#clSpinRes'); if (r) r.innerHTML = `${clFace(p, 44)}<b>${esc(p.name)}!</b>`; chime(); clSay("It's " + p.name + "'s turn!", 'teacher'); cl.hands.add(p.id); clRenderPupils(); }
+  };
+  requestAnimationFrame(step);
+}
+
+/* pop quiz */
+function clQuizStart(sec) {
+  const q = cl.ov.querySelector('.cl-quiz'); clearInterval(cl.quizT); cl.quizEnd = Date.now() + sec * 1000; q.hidden = false; let lastS = -1;
+  clCoco('Pop quiz! Pencils ready!');
+  cl.quizT = setInterval(() => {
+    if (!cl) return; const left = Math.max(0, cl.quizEnd - Date.now()), s = Math.ceil(left / 1000);
+    q.innerHTML = `<div class="cl-qring" style="--p:${left / (sec * 10)}"><b>${s}</b></div><small>Pop quiz!</small>`;
+    if (s !== lastS && s <= 5 && s > 0) tone(1000, 0, .06, 'square', .05); lastS = s;
+    if (left <= 0) { clearInterval(cl.quizT); tone(180, 0, .7, 'sawtooth', .07); q.innerHTML = '<div class="cl-qdone">✏️ Pencils down!</div>'; clSay('Pencils down!', 'teacher'); setTimeout(() => { if (cl) { q.hidden = true; clAsk(); } }, 2200); }
+  }, 200);
+}
+
+/* reading corner */
+function clReading() {
+  const ps = shuffle(CL_PUPILS).slice(0, 3), groups = ['Bird books', 'Surfing stories', 'Fairy tales'];
+  clScene(`<div class="clr-wall"><div class="clr-title">📚 Reading Corner</div><div class="clr-shelf">${groups.map(g => `<div class="clr-row"><div class="clr-lab">${g}</div><div class="clr-books">${CL_BOOKS.map((b, i) => b.k === g ? `<button class="clr-book" data-ca="book" data-x="${i}" style="background:${b.c}"><span>${b.e}</span><b>${esc(b.t)}</b></button>` : '').join('')}</div></div>`).join('')}</div></div>
+    <div class="clr-floor"><div class="clr-rug"></div>${ps.map((p, i) => `<div class="clr-bean" style="left:${12 + i * 28}%"><div class="clr-reader">${clHat(p)}${clFace(p, 58)}<span class="clr-open">📖</span></div><div class="clr-bag" style="background:${['#FF9EC4', '#7FD3E6', '#FFD166'][i]}"></div><b>${esc(p.name)}</b></div>`).join('')}</div>
+    <div class="clr-view" hidden></div>`, 'clr', [['🛋️ Free reading time', 'freeRead']]);
+}
+function clBook(i, pg = 0) {
+  const b = CL_BOOKS[i], v = cl.ov.querySelector('.clr-view'), [em, txt] = b.p[pg]; cl.book = { i, pg };
+  v.hidden = false; v.innerHTML = `<div class="clr-pages" style="--bc:${b.c}"><button class="cl-x" data-ca="bookClose" aria-label="Close book">✕</button><div class="clr-btitle">${esc(b.t)}</div><div class="clr-pic">${em}</div><p>${esc(txt)}</p><div class="cl-row center"><button class="cl-b" data-ca="bookNav" data-x="-1" ${pg ? '' : 'disabled'}>◀</button><span>Page ${pg + 1} of ${b.p.length}</span><button class="cl-b" data-ca="bookNav" data-x="1" ${pg < b.p.length - 1 ? '' : 'disabled'}>▶</button><button class="cl-b gold" data-ca="bookRead">🔊 Read to me</button></div></div>`;
+  tone(500, 0, .05, 'sine', .04);
+}
+
+/* class pet: Shelly the turtle */
+function clPet() {
+  const d = clData(), mon = d.petMonitor && clP(d.petMonitor), fed = d.petFed === today();
+  clScene(`<div class="clpet-wall"><div class="clr-title">🐢 Class pet corner</div><div class="clpet-sign">Shelly the turtle${fed ? ' · fed today ✅' : ' · hungry! 🥬'}</div>${mon ? `<div class="clpet-mon">${clFace(mon, 30)} Pet monitor: <b>${esc(mon.name)}</b></div>` : ''}
+    <div class="clpet-tank"><div class="clpet-water"></div><span class="clpet-plant">🌿</span><span class="clpet-plant p2">🪸</span><span class="clpet-rock">🪨</span><div class="clpet-pebbles"></div><span class="clpet-turtle" data-ca="petStroke">🐢</span><div class="clpet-fx"></div></div></div>`, 'clpet',
+  [['🥬 Feed Shelly', 'petFeed'], ['✋ Stroke her shell', 'petStroke'], ['🫧 Clean the tank', 'petClean'], ['🧑‍🏫 Choose pet monitor', 'petMonitor']]);
+}
+function clPetFx(em, n = 6, cls = 'up') { const fx = cl.ov.querySelector('.clpet-fx'); if (!fx) return; for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'clpet-p ' + cls; s.textContent = em; s.style.left = (10 + Math.random() * 80) + '%'; s.style.animationDelay = (i * .15) + 's'; fx.appendChild(s); setTimeout(() => s.remove(), 2600); } }
+
+/* nursery and garden */
+function clNurState() { if (!cl.nur) cl.nur = Object.fromEntries(CL_TOTS.map(t => [t.id, { food: 50 + Math.random() * 30, sleep: 50 + Math.random() * 40, fun: 40 + Math.random() * 40, where: 'mat' }])); return cl.nur; }
+function clTotHtml(t, big) { const s = clNurState()[t.id]; return `<div class="cln-tot ${big ? 'big' : ''} ${cl.nurSel === t.id ? 'sel' : ''} ${s.asleep ? 'asleep' : ''}" data-ca="tot" data-x="${t.id}"><span class="cln-em">${t.e}</span>${s.asleep ? '<span class="cln-z">💤</span>' : ''}<b>${esc(t.name)}</b></div>`; }
+function clNeeds(id) { const s = clNurState()[id], bar = (e, v, c) => `<div class="cln-need"><span>${e}</span><i><u style="width:${Math.round(v)}%;background:${c}"></u></i></div>`; return bar('🍼', s.food, '#FF9EC4') + bar('😴', s.sleep, '#9ED8F7') + bar('🧸', s.fun, '#FFD166'); }
+function clNursery() {
+  clNurState(); cl.nurSel = cl.nurSel || CL_TOTS[0].id;
+  clScene(`<div class="cln-room"><div class="clr-title">🍼 Nursery corner</div><div class="cln-cot">🛏️</div><div class="cln-toybox">🧸🧱⚽</div><div class="cln-mat">${CL_TOTS.map(t => clTotHtml(t)).join('')}</div><div class="cln-panel" id="clnPanel"></div><div class="cln-fx"></div></div>`, 'cln',
+  [['🍼 Feed', 'nurAct', 'feed'], ['😴 Rock to sleep', 'nurAct', 'sleep'], ['🧸 Play', 'nurAct', 'play'], ['📖 Story', 'nurAct', 'story'], ['🙋 Ask a big pupil to help', 'nurHelp'], ['🌳 Take them outside', 'garden']]);
+  clNurPanel();
+  cl.nurT = setInterval(() => { if (!cl || !cl.nur) return; Object.values(cl.nur).forEach(s => { s.food = Math.max(0, s.food - .8); s.fun = Math.max(0, s.fun - 1); if (!s.asleep) s.sleep = Math.max(0, s.sleep - .5); }); clNurPanel(); }, 3000);
+}
+function clNurPanel() { const p = cl.ov.querySelector('#clnPanel'); if (!p) return; const t = CL_TOTS.find(x => x.id === cl.nurSel), s = cl.nur[t.id]; const need = s.food < 30 ? "I'm hungry!" : s.sleep < 30 ? "I'm sleepy…" : s.fun < 30 ? "I'm bored. Play with me!" : 'I\'m happy! 😊'; p.innerHTML = `<div class="cln-sel">${t.e}</div><div><b>${esc(t.name)}</b><div class="cln-says">${s.asleep ? 'Shh… fast asleep 💤' : need}</div>${clNeeds(t.id)}</div>`; }
+function clNurFx(em, n = 5) { const fx = cl.ov.querySelector('.cln-fx'); if (!fx) return; for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'clpet-p up'; s.textContent = em; s.style.left = (30 + Math.random() * 40) + '%'; s.style.animationDelay = (i * .15) + 's'; fx.appendChild(s); setTimeout(() => s.remove(), 2600); } }
+function clNurDo(act, id, helper) {
+  const t = CL_TOTS.find(x => x.id === id), s = clNurState()[id], who = helper ? helper.name : 'Miss Ginnie';
+  if (act !== 'sleep') s.asleep = false;
+  if (act === 'feed') { s.food = 100; const f = t.baby ? '🍼' : rnd(['🍌', '🍎', '🧀', '🥪', '🍓']); clNurFx(f, 4); tone(700, 0, .1, 'sine', .06); tone(900, .15, .1, 'sine', .06); clToast(`${who} fed ${t.name}. Yum!`); }
+  if (act === 'sleep') { s.sleep = 100; s.asleep = true; clLullaby(); clNurFx('💤', 4); clToast(`${who} rocked ${t.name} to sleep. Shh!`); const el = cl.ov.querySelector(`.cln-tot[data-x="${id}"]`); if (el) { el.classList.add('rock'); setTimeout(() => el.classList.remove('rock'), 5000); } }
+  if (act === 'play') { s.fun = 100; const toy = rnd(['🧸', '🧱', '⚽', '🪀', '🎈', '🦆', '🪁']); clNurFx(toy, 3); clNurFx('😆', 2); tone(880, 0, .08, 'triangle', .06); tone(1100, .1, .08, 'triangle', .06); clToast(`${who} played with ${t.name}. ${toy}`); }
+  if (act === 'story') { const [e, r] = rnd(CL_RHYMES); s.fun = Math.min(100, s.fun + 40); s.sleep = Math.min(100, s.sleep + 20); clNurFx(e, 3); clSay(r, 'book', true); clToast(`${who} is reading to ${t.name} ${e}`); }
+  clNurPanel(); const m = cl.ov.querySelector('.cln-mat'); if (m) m.innerHTML = CL_TOTS.map(x => clTotHtml(x)).join('');
+}
+function clGarden() {
+  clNurState(); cl.castle = cl.castle || 0;
+  clScene(`<div class="clg-sky"><span class="clg-sun"></span><span class="clg-cloud">☁️</span></div><div class="clg-grass"></div><div class="clg-fence"></div><span class="clg-tree">🌳</span><span class="clg-fl" style="left:6%">🌷</span><span class="clg-fl" style="left:48%">🌼</span><span class="clg-fl" style="left:90%">🌻</span>
+    <div class="clg-swings" data-ca="gPlace" data-x="swings"><div class="clg-frame"></div><div class="clg-seat" data-s="0"></div><div class="clg-seat" data-s="1"></div><b>Swings</b></div>
+    <div class="clg-sand" data-ca="gPlace" data-x="sand"><div class="clg-pit"><span class="clg-castle"></span><span>🪣</span></div><div class="clg-in"></div><b>Sandpit</b></div>
+    <div class="clg-pram" data-ca="gPlace" data-x="pram"><div class="clg-in"></div>${clPramSVG()}<b>Pram</b></div>
+    <div class="clg-lawn" data-ca="gPlace" data-x="lawn"></div><div class="clg-tip">Tap a little one, then tap where they should go.</div>`, 'clg',
+  [['🚶 Push the pram', 'pram'], ['🍼 Back to the nursery', 'nursery']]);
+  clGardenPlace();
+}
+function clPramSVG() { return `<svg viewBox="0 0 100 80" width="120" aria-hidden="true"><path d="M12,34 Q12,8 40,8 L40,40 Z" fill="#F48FB1"/><rect x="10" y="32" width="72" height="24" rx="11" fill="#F8BBD0"/><path d="M82,36 L96,16" stroke="#666" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="66" r="10" fill="#444"/><circle cx="26" cy="66" r="4" fill="#ccc"/><circle cx="68" cy="66" r="10" fill="#444"/><circle cx="68" cy="66" r="4" fill="#ccc"/></svg>`; }
+function clGardenPlace() {
+  const ov = cl.ov; ov.querySelectorAll('.clg-seat, .clg-in, .clg-lawn').forEach(e => e.innerHTML = '');
+  let swing = 0;
+  CL_TOTS.forEach(t => {
+    const s = cl.nur[t.id]; let where = s.where === 'mat' ? 'lawn' : s.where;
+    const el = `<div class="clg-tot ${cl.nurSel === t.id ? 'sel' : ''}" data-ca="gSel" data-x="${t.id}"><span>${t.e}</span><small>${esc(t.name.replace('Baby ', ''))}</small></div>`;
+    if (where === 'swings' && swing < 2) { ov.querySelector(`.clg-seat[data-s="${swing++}"]`).innerHTML = el; return; }
+    if (where === 'swings') where = s.where = 'lawn';
+    ov.querySelector(where === 'sand' ? '.clg-sand .clg-in' : where === 'pram' ? '.clg-pram .clg-in' : '.clg-lawn').insertAdjacentHTML('beforeend', el);
+  });
+  ov.querySelectorAll('.clg-seat').forEach(e => e.classList.toggle('go', !!e.innerHTML));
+  const c = ov.querySelector('.clg-castle'); if (c) c.textContent = ['', '⛱️', '🏖️', '🏰'][cl.castle] || '🏰';
+}
+
+/* playtime on the beach */
+function clPlaytime() {
+  clBell(); const ps = clPupils();
+  clScene(`<div class="clp-sky"><span class="clp-sun"></span><span class="clp-gull">🕊️</span></div><div class="clp-sea"><div class="clp-wave"></div><div class="clp-wave w2"></div></div><div class="clp-sand"></div><span class="clp-castle">🏰</span><span class="clp-um">⛱️</span><span class="clp-ball">🏐</span>
+    ${ps.map(p => `<div class="clp-kid" data-ca="playKid" data-pid="${p.id}" style="left:${6 + Math.random() * 82}%;top:${58 + Math.random() * 26}%">${clHat(p)}${clFace(p, 54)}<b>${esc(p.name)}</b></div>`).join('')}`, 'clp', [['🔔 End playtime', 'endPlay']]);
+  const lines = ['Wheee!', "Let's build a sandcastle!", 'Tag, you\'re it!', 'I found a shell!', 'Race you to the sea!', 'Splash!'];
+  cl.sceneT = setInterval(() => {
+    if (!cl) return; const ks = [...cl.ov.querySelectorAll('.clp-kid')]; shuffle(ks).slice(0, 4).forEach(k => { k.style.left = (6 + Math.random() * 82) + '%'; k.style.top = (58 + Math.random() * 26) + '%'; });
+    if (Math.random() < .5 && ks.length) { const k = rnd(ks), r = k.getBoundingClientRect(); clBubAt(r.left + r.width / 2, r.top, esc(rnd(lines)), 'play', 1800); }
+    const b = cl.ov.querySelector('.clp-ball'); if (b) { b.style.left = (10 + Math.random() * 80) + '%'; b.style.top = (55 + Math.random() * 30) + '%'; }
+  }, 1700);
+}
+
+/* school photo */
+function clPhoto() {
+  const ps = clPupils(), half = Math.ceil(ps.length / 2), gid = clGinnieId();
+  const row = arr => `<div class="clph-row">${arr.map(p => `<div class="clph-p">${clHat(p)}${clFace(p, 60)}<small>${esc(p.name)}</small></div>`).join('')}</div>`;
+  clScene(`<div class="clph-stage"><div class="clph-photo"><div class="clph-back"></div>${row(ps.slice(0, half))}${row(ps.slice(half))}<div class="clph-teach">${charSVG(gid, { w: 70, noItem: true, lanyard: true, pose: 'hello' })}<span class="clph-coco">🦜</span></div><div class="clph-cap">Miss Ginnie's and Coco's Class · ${new Date().getFullYear()}</div></div><div class="clph-count"></div><div class="clph-flash"></div></div>`, 'clph', [['📸 Say cheese!', 'photoSnap']]);
+}
+
+/* certificates */
+function clCertHtml(p, award) {
+  return `<div class="clc-cert"><div class="clc-corner tl">🐚</div><div class="clc-corner tr">🐚</div><div class="clc-corner bl">🐢</div><div class="clc-corner br">🐢</div>
+    <div class="clc-school">Miss Ginnie's and Coco's Class</div><div class="clc-head">End of Term Certificate</div><div class="clc-face">${clFace(p, 64)}</div><div class="clc-to">This is awarded to</div><div class="clc-name">${esc(p.name)}</div><div class="clc-for">for being our <b>${esc(award)}</b>!</div>
+    <div class="clc-sign"><canvas id="clSig" width="560" height="140"></canvas><div class="clc-line">Signed: Miss Ginnie, Teacher</div></div><div class="clc-stamp">🦜<small>Coco<br>approved</small></div></div>
+    <div class="cl-row center"><button class="cl-b" data-ca="certClear">🧽 Sign again</button><button class="cl-b big gold" data-ca="certGive">🎉 Present it!</button></div>`;
+}
+function clSigPad() {
+  const cv = cl.ov.querySelector('#clSig'); if (!cv) return; const x = cv.getContext('2d'); let last = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
+  cv.onpointerdown = e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} last = pt(e); };
+  cv.onpointermove = e => { if (!last) return; const p = pt(e); x.strokeStyle = '#1F2A44'; x.lineWidth = 3 + (e.pointerType === 'pen' ? (e.pressure || .5) * 3 : 1.5); x.lineCap = 'round'; x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); last = p; };
+  cv.onpointerup = cv.onpointercancel = () => { last = null; };
+}
+const clFaceGrid = (act, extra = '') => `<div class="cl-faces">${extra}${clPupils().map(p => `<button class="cl-facebtn" data-ca="${act}" data-p="${p.id}">${clFace(p, 50)}<b>${esc(p.name)}</b></button>`).join('')}</div>`;
+
+/* tap handlers */
+const CA = {}, CF = {};
+CA.close = () => closeClass();
+CA.sheetClose = () => { const s = cl.ov.querySelector('.cl-sheet'); s.hidden = true; s.innerHTML = ''; cl.regRun = null; };
+CA.sceneClose = () => { const s = cl.ov.querySelector('.cl-scene'); clearInterval(cl.sceneT); clearInterval(cl.nurT); s.hidden = true; s.innerHTML = ''; cl.ov.querySelectorAll('.cl-bub').forEach(b => b.remove()); try { speechSynthesis.cancel(); } catch (e) {} clRenderPupils(); clRefreshSide(); };
+CA.sound = el => { cl.sound = !cl.sound; lsSet('cl-sound', cl.sound ? '1' : '0'); el.textContent = cl.sound ? '🔊' : '🔇'; if (!cl.sound) try { speechSynthesis.cancel(); } catch (e) {} };
+CA.tool = el => { cl.tool = el.dataset.x; cl.ov.querySelectorAll('.cl-t[data-ca="tool"], #clStk').forEach(b => b.classList.toggle('on', b === el)); };
+CA.stickers = () => clSheet(`<h2>Stickers</h2><p class="cl-mut">Pick one, then tap the board to stick it on.</p><div class="cl-stk">${CL_STICKERS.map(s => `<button data-ca="stk" data-x="${s}">${s}</button>`).join('')}</div>`);
+CA.stk = el => { cl.sticker = el.dataset.x; cl.tool = 'sticker'; const b = cl.ov.querySelector('#clStk'); b.innerHTML = `${cl.sticker}<small>Stickers</small>`; cl.ov.querySelectorAll('.cl-t[data-ca="tool"]').forEach(x => x.classList.remove('on')); b.classList.add('on'); CA.sheetClose(); };
+CA.color = el => { cl.color = el.dataset.x; cl.ov.querySelectorAll('.cl-sw button').forEach(b => b.classList.toggle('on', b === el)); if (cl.tool === 'rubber' || cl.tool === 'sticker') CA.tool(cl.ov.querySelector('.cl-t[data-x="pen"]')); };
+CA.size = el => { cl.size = +el.dataset.x; cl.ov.querySelectorAll('.cl-sz button').forEach(b => b.classList.toggle('on', b === el)); };
+CA.undo = () => { const u = cl.undo.pop(); if (!u) return clToast('Nothing to undo'); cl.ctx.putImageData(u, 0, 0); clStrokeEnd(); };
+CA.clear = () => { clPushUndo(); cl.ctx.clearRect(0, 0, CL.W, CL.H); clNoise(0, .35, .12); clStrokeEnd(); clToast('Board wiped clean. Tap Undo to bring it back.'); };
+CA.prev = () => clGo(cl.i - 1);
+CA.next = () => clGo(cl.i + 1);
+const clSubjGrid = isNew => `<div class="cl-grid">${Object.entries(CL_SUBJ).map(([k, [e, n]]) => `<button class="cl-tile" data-ca="setSubj" data-x="${k}" data-new="${isNew ? 1 : 0}">${e}<b>${n}</b></button>`).join('')}</div>`;
+CA.newSlide = () => clSheet(`<h2>＋ New slide</h2><p class="cl-mut">What kind of page?</p>${clSubjGrid(true)}`);
+CA.subj = () => clSheet(`<h2>This slide's page</h2>${clSubjGrid(false)}${cl.slides.length > 1 ? `<div class="cl-row"><button class="cl-b" data-ca="delSlide">🗑️ Delete this slide</button></div>` : ''}`);
+CA.setSubj = el => {
+  const k = el.dataset.x; CA.sheetClose();
+  if (el.dataset.new === '1') { clStoreSlide(); cl.slides.splice(cl.i + 1, 0, { subj: k, ink: null }); cl.i++; clDraw(); }
+  else { cl.slides[cl.i].subj = k; clDrawBg(); clDraw2(); }
+  clAutosave();
+};
+function clDraw2() { const S = CL_SUBJ[cl.slides[cl.i].subj]; cl.ov.querySelector('#clSubj').textContent = S[0] + ' ' + S[1]; clSendBoard(); }
+CA.delSlide = () => { clStoreSlide(); cl.slides.splice(cl.i, 1); cl.i = Math.max(0, cl.i - 1); CA.sheetClose(); clDraw(); clAutosave(); };
+CA.lessons = async () => {
+  await clAutosave(); let ls = []; try { ls = (await clDB.all()) || []; } catch (e) {}
+  ls.sort((a, b) => b.updated - a.updated);
+  clSheet(`<h2>📂 My lessons</h2><form data-cf="rename" class="cl-row"><input name="title" value="${esc(cl.lesson.title)}" maxlength="60" aria-label="Lesson name"><button class="cl-b gold">💾 Save name</button></form>
+    <div class="cl-row"><button class="cl-b big" data-ca="newLesson">＋ Start a new lesson</button></div>
+    <div class="cl-lessons">${ls.map(l => `<div class="cl-les ${l.id === cl.lesson.id ? 'cur' : ''}">${l.thumb ? `<img src="${l.thumb}" alt="">` : '<div class="cl-noth">📝</div>'}<div class="grow"><b>${esc(l.title)}</b><small>${l.slides.length} slide${l.slides.length === 1 ? '' : 's'} · ${new Date(l.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</small></div>${l.id === cl.lesson.id ? '<span class="cl-pill">Teaching now</span>' : `<button class="cl-b" data-ca="openLesson" data-x="${l.id}">Teach</button>`}<button class="cl-b" data-ca="delLesson" data-x="${l.id}" aria-label="Delete">🗑️</button></div>`).join('') || '<p class="cl-mut">No lessons saved yet.</p>'}</div>
+    <p class="cl-mut">Your lessons save by themselves as you draw. They're kept on this iPad.</p>`, true);
+};
+CF.rename = async f => { cl.lesson.title = (f.title || '').trim() || cl.lesson.title; await clAutosave(); clToast('Lesson saved! 💾'); CA.lessons(); };
+CA.newLesson = () => clSheet(`<h2>＋ New lesson</h2><p class="cl-mut">What are you teaching?</p><div class="cl-grid">${Object.entries(CL_SUBJ).map(([k, [e, n]]) => `<button class="cl-tile" data-ca="startLesson" data-x="${k}">${e}<b>${n}</b></button>`).join('')}</div>`);
+CA.startLesson = async el => { await clAutosave(); cl.lesson = clNewLesson(el.dataset.x); cl.slides = cl.lesson.slides; cl.i = 0; CA.sheetClose(); clDraw(); clAutosave(); clBell(); clCoco('New lesson! Everyone listen to Miss Ginnie!'); };
+CA.openLesson = async el => { await clAutosave(); let l = null; try { l = await clDB.get(el.dataset.x); } catch (e) {} if (!l) return; cl.dirty = false; cl.lesson = l; cl.slides = l.slides; cl.i = 0; CA.sheetClose(); clDraw(); lsSet('cl-last', l.id); clToast('Opened: ' + l.title); };
+CA.delLesson = el => { const id = el.dataset.x; if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'Delete?'; el.classList.add('gold'); return; } (async () => { try { await clDB.del(id); } catch (e) {} if (id === cl.lesson.id) { cl.lesson = clNewLesson('blank'); cl.slides = cl.lesson.slides; cl.i = 0; clDraw(); } CA.lessons(); })(); };
+CA.bell = () => { clBell(); const b = cl.ov.querySelector('.cl-bell'); if (b) { b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); } setTimeout(() => clCoco(rnd(['Ding ding! Sit down, class!', 'Lesson time!', 'Eyes on Miss Ginnie!'])), 1100); };
+CA.coco = () => clCoco(rnd(['Pretty bird! 🐚', 'Well done, class!', 'Tweet tweet!', 'Listen to Miss Ginnie!', 'I love school!', 'Who wants a shell sticker?', 'Is it playtime yet?']));
+CA.ask = () => { clAsk(); clCoco('Hands up if you know!'); };
+CA.pupil = el => {
+  const pid = el.dataset.pid, p = clP(pid); if (!p) return;
+  if (cl.hands.has(pid)) return clAnswer(pid);
+  clBubble(pid, `<div><b>${esc(p.name)}</b></div><div class="mk"><button data-ca="shellTo" data-p="${pid}">🐚 Give a shell</button><button data-ca="askOne" data-p="${pid}">🙋 Ask</button></div>`, 5000);
+};
+CA.mark = el => {
+  const pid = el.dataset.p, ok = el.dataset.ok === '1', p = clP(pid); clBubClose(); if (!p) return;
+  if (ok) { chime(); clGiveShell(pid); clCoco(rnd([`Well done, ${p.name}! 🐚`, 'Brilliant answer!', 'Shell sticker for you!', 'Super!'])); }
+  else { clWrong(); const t = rnd(['Oops! 🙈', "Oh no! I'll try again.", 'Silly me!', 'Hmm, I was close!']); setTimeout(() => { if (cl) { clBubble(pid, esc(t), 2200); clSay(t, clVoice(p)); } }, 200); setTimeout(() => cl && clCoco(`Good try, ${p.name}!`), 1500); }
+  if (p.t === 'guest' && cl.live) cl.live.send({ t: 'mark', to: p.mid, ok });
+};
+CA.shellTo = el => { clBubClose(); const p = clP(el.dataset.p); clPopS(); clGiveShell(el.dataset.p); if (p) clCoco(`A shell for ${p.name}!`); };
+CA.askOne = el => { clBubClose(); cl.hands.add(el.dataset.p); clRenderPupils(); setTimeout(() => cl && clAnswer(el.dataset.p), 250); };
+CA.menu = () => {
+  const hats = clHatsOn(), tile = (a, e, t, on) => `<button class="cl-tile ${on ? 'on' : ''}" data-ca="${a}">${e}<b>${t}</b></button>`;
+  clSheet(`<h2>🏫 Around the classroom</h2><div class="cl-grid">
+    ${tile('reg', '📋', 'Register')}${tile('spin', '🎡', 'Spinner')}${tile('quiz', '⏱️', 'Pop quiz')}${tile('show', '🧸', 'Show and tell')}
+    ${tile('chart', '🐚', 'Sticker chart')}${tile('star', '🌟', 'Star of the Day')}${tile('cert', '📜', 'Certificates')}${tile('photo', '📸', 'School photo day')}
+    ${tile('hats', '🎩', hats ? 'Silly hat day: on' : 'Silly hat day', hats)}${tile('play', '🏖️', 'Playtime')}${tile('reading', '📚', 'Reading corner')}${tile('pet', '🐢', 'Class pet')}
+    ${tile('nursery', '🍼', 'Nursery corner')}${tile('garden', '🌳', 'Garden')}${tile('live', '📡', cl.live ? 'Live: on' : 'Teach Dad live', !!cl.live)}${tile('lessons', '📂', 'My lessons')}</div>`, true);
+};
+CA.reg = () => clSheet(clRegHtml(), true);
+CA.regTick = el => { clTick(el.dataset.p); tone(880, 0, .06, 'sine', .05); };
+CA.regCall = () => clRegCall();
+CA.spin = () => { clSheet(`<h2>🎡 Who's next?</h2><div class="cl-spin"><div class="cl-pointer">▼</div><canvas id="clWheel" width="320" height="320"></canvas></div><div id="clSpinRes" class="cl-spinres"></div><div class="cl-row center"><button class="cl-b big gold" data-ca="spinGo">Spin!</button></div>`); clWheel(cl.rot || 0); };
+CA.spinGo = () => clSpin();
+CA.quiz = () => clSheet(`<h2>⏱️ Pop quiz</h2><p class="cl-mut">How long do they get?</p><div class="cl-grid">${[[10, '10 seconds'], [20, '20 seconds'], [30, '30 seconds'], [60, '1 minute']].map(([s, t]) => `<button class="cl-tile" data-ca="quizGo" data-x="${s}">⏱️<b>${t}</b></button>`).join('')}</div>`);
+CA.quizGo = el => { CA.sheetClose(); clQuizStart(+el.dataset.x); };
+CA.show = () => clSheet(`<h2>🧸 Show and tell</h2><p class="cl-mut">Who's showing something today?</p>${clFaceGrid('showPick', `<button class="cl-facebtn" data-ca="showPick" data-p="?"><span class="cl-em" style="font-size:40px">🎲</span><b>Surprise me</b></button>`)}`, true);
+CA.showPick = el => {
+  const pid = el.dataset.p === '?' ? rnd(CL_PUPILS).id : el.dataset.p, p = clP(pid), [em, what] = CL_SHOW[pid] || ['💝', 'a big hug for Miss Ginnie!'], line = 'This is ' + what;
+  clSheet(`<div class="cl-show"><div class="cl-showp">${clHat(p)}${clFace(p, 90)}<b>${esc(p.name)}</b></div><div class="cl-showit">${em}</div><div class="cl-showtxt">“${esc(line)}”</div><div class="cl-row center"><button class="cl-b big gold" data-ca="clap" data-p="${pid}">👏 Everyone clap!</button><button class="cl-b big" data-ca="shellTo" data-p="${pid}">🐚 Give a shell</button><button class="cl-b big" data-ca="show">Next person</button></div></div>`);
+  setTimeout(() => clSay(line, clVoice(p), true), 200);
+};
+CA.clap = () => { clClap(); clConfetti(); setTimeout(() => clCoco('Hooray! Brilliant show and tell!'), 1200); };
+CA.chart = () => {
+  const ps = clPupils().map(p => [p, clShells(p.id)]).sort((a, b) => b[1] - a[1]);
+  clSheet(`<h2>🐚 Sticker chart</h2><div class="cl-chart">${ps.map(([p, n], i) => `<div class="cl-chrow">${i === 0 && n ? '🏆' : ''}<span class="cl-regface">${clFace(p, 36)}</span><b>${esc(p.name)}</b><span class="cl-shellrow">${'🐚'.repeat(Math.min(n, 12))}${n > 12 ? ' +' + (n - 12) : ''}</span><em>${n}</em></div>`).join('')}</div><div class="cl-row"><button class="cl-b" data-ca="chartReset">Start a new chart</button></div>`, true);
+};
+CA.chartReset = el => { if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'Tap again to clear all shells'; el.classList.add('gold'); return; } clSave({ stickers: {} }); setTimeout(() => { CA.chart(); clRenderPupils(); }, 50); };
+CA.star = () => clSheet(`<h2>🌟 Star of the Day</h2><p class="cl-mut">Who has been a superstar today?</p>${clFaceGrid('starPick')}`, true);
+CA.starPick = el => { const p = clP(el.dataset.p); clSave({ star: { pid: p.id, date: today() } }); CA.sheetClose(); setTimeout(() => { clRefreshSide(); clConfetti(); chime(); clCoco(`${p.name} is Star of the Day!`); }, 50); };
+CA.cert = () => clSheet(`<h2>📜 End of term certificates</h2><p class="cl-mut">Who is it for?</p>${clFaceGrid('certPick')}`, true);
+CA.certPick = el => { cl.certP = el.dataset.p; clSheet(`<h2>📜 What's it for?</h2><div class="cl-grid">${CL_AWARDS.map(a => `<button class="cl-tile" data-ca="certAward" data-x="${esc(a)}">🏅<b>${esc(a)}</b></button>`).join('')}</div>`, true); };
+CA.certAward = el => { cl.certA = el.dataset.x; clSheet(`<p class="cl-mut center">Sign it with your Apple Pencil, then present it!</p>${clCertHtml(clP(cl.certP), cl.certA)}`, true); clSigPad(); };
+CA.certClear = () => { const c = cl.ov.querySelector('#clSig'); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); };
+CA.certGive = () => { const p = clP(cl.certP); clConfetti(); clClap(); clGiveShell(cl.certP, 3); clSave({ certs: (clData().certs || 0) + 1 }); setTimeout(() => clCoco(`Congratulations, ${p.name}! ${cl.certA}!`), 900); };
+CA.photo = () => { CA.sheetClose(); clPhoto(); };
+CA.photoSnap = () => {
+  const c = cl.ov.querySelector('.clph-count'), f = cl.ov.querySelector('.clph-flash'), ph = cl.ov.querySelector('.clph-photo'); if (!c || cl.snapping) return; cl.snapping = true; ph.classList.remove('framed');
+  clSay('Everyone say cheese!', 'teacher');
+  [3, 2, 1].forEach((n, i) => setTimeout(() => { if (!cl) return; c.textContent = n; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); tone(900, 0, .08, 'sine', .06); }, 1200 + i * 900));
+  setTimeout(() => { if (!cl) return; c.textContent = ''; clSay('Cheese!', 'kid'); clNoise(0, .12, .4); tone(2000, 0, .03, 'square', .05); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); ph.classList.add('framed'); cl.snapping = false; clSave({ photos: (clData().photos || 0) + 1 }); }, 1200 + 3 * 900);
+};
+CA.hats = () => { const on = !clHatsOn(); clSave({ hatDay: on ? today() : '' }); setTimeout(() => { clRenderPupils(); if (cl.ov.querySelector('.cl-sheet:not([hidden]) .cl-grid')) CA.menu(); if (on) { clConfetti(); clCoco('Silly hat day! 🎩'); } else clToast('Hats off!'); }, 50); };
+CA.play = () => { CA.sheetClose(); clPlaytime(); };
+CA.playKid = el => { const p = clP(el.dataset.pid); el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); const t = rnd(['Wheee!', 'Boing!', 'Hello Miss Ginnie!', 'Catch me!']); const r = el.getBoundingClientRect(); clBubAt(r.left + r.width / 2, r.top, esc(t), 'play', 1500); if (p) clSay(t, clVoice(p)); };
+CA.endPlay = () => { clBell(); setTimeout(() => { if (!cl) return; CA.sceneClose(); clCoco('Playtime is over! Back to work!'); }, 900); };
+CA.reading = () => { CA.sheetClose(); clReading(); };
+CA.book = el => clBook(+el.dataset.x, 0);
+CA.bookNav = el => { if (!cl.book) return; try { speechSynthesis.cancel(); } catch (e) {} clBook(cl.book.i, Math.max(0, Math.min(CL_BOOKS[cl.book.i].p.length - 1, cl.book.pg + +el.dataset.x))); };
+CA.bookRead = () => { if (!cl.book) return; const b = CL_BOOKS[cl.book.i]; clSay((cl.book.pg ? '' : b.t + '. ') + b.p[cl.book.pg][1], 'book', true); };
+CA.bookClose = () => { try { speechSynthesis.cancel(); } catch (e) {} const v = cl.ov.querySelector('.clr-view'); if (v) { v.hidden = true; v.innerHTML = ''; } cl.book = null; };
+CA.freeRead = () => { const f = cl.ov.querySelector('.clr-floor'); if (!f) return; const ps = shuffle(CL_PUPILS).slice(0, 3); f.querySelectorAll('.clr-reader').forEach((r, i) => { r.innerHTML = clHat(ps[i]) + clFace(ps[i], 58) + '<span class="clr-open">📖</span>'; r.parentElement.querySelector('b').textContent = ps[i].name; }); clChirp(); clToast('Free reading time! Shh… 🤫'); };
+CA.pet = () => { CA.sheetClose(); clPet(); };
+CA.petFeed = () => { clPetFx('🥬', 5, 'down'); tone(600, 0, .1, 'sine', .05); clSave({ petFed: today() }); const t = cl.ov.querySelector('.clpet-turtle'); if (t) { t.classList.remove('eat'); void t.offsetWidth; t.classList.add('eat'); } const s = cl.ov.querySelector('.clpet-sign'); if (s) s.textContent = 'Shelly the turtle · fed today ✅'; clToast('Munch munch! Shelly loves lettuce. 🥬'); };
+CA.petStroke = () => { clPetFx('💚', 5); tone(700, 0, .15, 'sine', .05); tone(940, .12, .2, 'sine', .05); clToast('Shelly is happy! 💚'); };
+CA.petClean = () => { clPetFx('🫧', 10); clPetFx('✨', 4); clNoise(0, .6, .06); clToast('Sparkling clean tank! ✨'); };
+CA.petMonitor = () => { const p = rnd(CL_PUPILS.filter(x => x.t === 'kid')); clSave({ petMonitor: p.id }); setTimeout(() => { clPet(); clCoco(`${p.name} is pet monitor this week!`); }, 50); };
+CA.nursery = () => { CA.sheetClose(); clNursery(); };
+CA.tot = el => { cl.nurSel = el.dataset.x; const m = cl.ov.querySelector('.cln-mat'); if (m) m.innerHTML = CL_TOTS.map(x => clTotHtml(x)).join(''); clNurPanel(); tone(1000, 0, .05, 'sine', .04); };
+CA.nurAct = el => clNurDo(el.dataset.x, cl.nurSel);
+CA.nurHelp = () => { const h = rnd(CL_PUPILS.filter(x => x.t === 'kid')), t = rnd(CL_TOTS), s = cl.nur[t.id], act = s.food <= s.sleep && s.food <= s.fun ? 'feed' : s.sleep <= s.fun ? 'sleep' : 'play'; clNurDo(act, t.id, h); clCoco(`Thank you for helping, ${h.name}!`); };
+CA.garden = () => { CA.sheetClose(); clGarden(); };
+CA.gSel = (el, e) => { cl.nurSel = el.dataset.x; clGardenPlace(); tone(1000, 0, .05, 'sine', .04); };
+CA.gPlace = el => {
+  const id = cl.nurSel, t = CL_TOTS.find(x => x.id === id), where = el.dataset.x; if (!t) return;
+  if (where === 'swings' && cl.nur[id].where !== 'swings' && CL_TOTS.filter(x => cl.nur[x.id].where === 'swings').length >= 2) return clToast('Both swings are busy!');
+  if (where === 'sand' && cl.nur[id].where === 'sand') { cl.castle = Math.min(3, (cl.castle || 0) + 1); clGardenPlace(); tone(500 + cl.castle * 150, 0, .1, 'triangle', .06); return clToast(cl.castle >= 3 ? `${t.name} built a sandcastle! 🏰` : 'Dig, dig, dig…'); }
+  cl.nur[id].where = where; cl.nur[id].fun = 100; clGardenPlace(); tone(800, 0, .08, 'sine', .05);
+  clToast(where === 'swings' ? `Wheee! ${t.name} is on the swing!` : where === 'sand' ? `${t.name} is in the sandpit. Tap it again to build!` : where === 'pram' ? `${t.name} is snug in the pram.` : `${t.name} is playing on the grass.`);
+};
+CA.pram = () => { const p = cl.ov.querySelector('.clg-pram'); if (!p || p.classList.contains('walk')) return; p.classList.add('walk'); setTimeout(() => p && p.classList.remove('walk'), 6200); clToast('Off for a walk round the garden! 🚶'); };
+CA.live = () => { CA.sheetClose(); if (cl.live) { clLiveStop(); clToast('Live lesson ended'); } else clLiveStart(); };
+
+/* entry points in the app */
+A.classOpen = () => openClass();
+function classCard() {
+  return `<div class="card tap cl-homecard" data-act="classOpen"><div class="row"><span style="font-size:42px">🏫</span><div class="grow"><h3 style="margin:0">Miss Ginnie's and Coco's Class</h3><div class="muted">Teach your class on your whiteboard 🐚</div></div>${ic('chevron_right', 'chev')}</div></div>`;
+}
+function classLiveOn() { const lv = clData().live; return !!(lv && lv.on && Date.now() - new Date(lv.at) < 3 * 3600000); }
+function classLiveCard() { if (!me || me.id === clGinnieId() || !classLiveOn()) return ''; return `<div class="card tap" data-act="go" data-v="classwatch"><div class="row"><span style="font-size:36px">🐚</span><div class="grow"><b>Ginnie is teaching a live lesson!</b><div class="muted">Tap to join Miss Ginnie's class</div></div><span class="pill ok">● Live</span></div></div>`; }
+function classLivePopup() {
+  if (!me || me.id === clGinnieId() || !classLiveOn() || view === 'classwatch') return false;
+  const lv = clData().live; if (Date.now() - new Date(lv.at) > 15 * 60000) return false;
+  const k = 'familyapp-clpop-' + lv.at; if (lsGet(k)) return false; lsSet(k, '1');
+  openModal(`<div class="center"><div style="font-size:56px">🐚</div><h3>Miss Ginnie's class is starting!</h3><p>Ginnie is teaching a lesson. Do you want to join?</p><button class="btn big" data-act="clwJoin">Join the class</button><button class="btn big sec" data-act="close">Not now</button></div>`);
+  return true;
+}
+A.clwJoin = () => { closeModal(); go('classwatch'); };
+V.classwatch = () => {
+  const on = classLiveOn();
+  return `<div class="card center"><h3 style="margin:0 0 4px">🐚 Miss Ginnie's and Coco's Class</h3>${on ? '<span class="pill ok">● Live now</span>' : '<p class="muted">When Ginnie starts a live lesson, her whiteboard appears here.</p>'}</div>
+    <div class="card"><div class="clw-board"><img id="clwImg" alt="Ginnie's whiteboard" hidden><div id="clwWait" class="muted">Waiting for Miss Ginnie's board…</div></div><div id="clwMsg" class="center mt" style="font-weight:700;min-height:22px"></div>
+    <div class="grid2 mt"><button class="btn big" data-act="clwHand">✋ Put my hand up</button><button class="btn big sec" data-act="clwHere">🙋 I'm here!</button></div>
+    <form data-form="clwAnswer" class="mt"><label>Your answer</label><div class="row"><input name="text" required maxlength="140" placeholder="Type your answer" class="grow" autocomplete="off"><button class="btn">Send</button></div></form>
+    <p class="muted mt">Miss Ginnie sees your hand go up in her class. Tap send and she can mark your answer.</p></div>`;
+};
+function mountClassWatch() {
+  if (!clw) { clw = { img: null, got: 0, ch: clChan(clwMsg), shells: 0 }; clw.ch.send({ t: 'join', from: me.id }); clw.t = setInterval(() => { if (clw && Date.now() - clw.got > 12000) clw.ch.send({ t: 'join', from: me.id }); }, 6000); }
+  clwShow();
+}
+function clwStop() { if (!clw) return; clearInterval(clw.t); clw.ch.close(); clw = null; }
+function clwShow() { const i = $('#clwImg'), w = $('#clwWait'); if (!i || !clw) return; if (clw.img) { i.src = clw.img; i.hidden = false; if (w) w.hidden = true; } else if (clw.ended && w) w.textContent = 'The lesson has finished. Thanks for joining! 🐚'; }
+function clwSay(t) { const m = $('#clwMsg'); if (m) { m.textContent = t; clearTimeout(clwSay._t); clwSay._t = setTimeout(() => { const n = $('#clwMsg'); if (n) n.textContent = ''; }, 5000); } }
+function clwMsg(m) {
+  if (!clw || !m) return;
+  if (m.t === 'board') { clw.img = m.img; clw.got = Date.now(); clw.ended = false; clwShow(); }
+  if (m.t === 'end') { clw.ended = true; clw.img = null; const i = $('#clwImg'); if (i) i.hidden = true; const w = $('#clwWait'); if (w) { w.hidden = false; w.textContent = 'The lesson has finished. Thanks for joining! 🐚'; } }
+  if (m.t === 'mark' && m.to === me.id) { if (m.ok) { chime(); clwSay('✔️ Miss Ginnie says: well done!'); } else clwSay('✖️ Miss Ginnie says: good try!'); }
+  if (m.t === 'shell' && m.to === me.id) { chime(); clwSay(`🐚 You got ${m.n > 1 ? m.n + ' shell stickers' : 'a shell sticker'}!`); }
+}
+A.clwHand = () => { if (!clw) mountClassWatch(); clw.ch.send({ t: 'hand', from: me.id }); clwSay('✋ Your hand is up!'); };
+A.clwHere = () => { if (!clw) mountClassWatch(); clw.ch.send({ t: 'here', from: me.id }); clwSay('🙋 Miss Ginnie knows you\'re here!'); };
+F.clwAnswer = (f, form) => { if (!clw) mountClassWatch(); clw.ch.send({ t: 'answer', from: me.id, text: f.text }); form.reset(); clwSay('📨 Answer sent. Your hand is up!'); };
+
 regChatVotes();
 boot();
 </script>
