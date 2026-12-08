@@ -2297,6 +2297,24 @@ function bestStreak(mid) { let best = 0, run = 0, prev = null; for (const d of s
 function streakAnchor(mid) { const t = today(); return doneAllToday(mid) ? t : addDays(t, -1); }
 /* one-off repair: Chris asked for Ginnie's and Fearne's streaks to be 12 (18 Nov 2026) */
 let streakRepairDone = false;
+/* one-off repair: Ginnie's streaks (8 Dec 2026). Chores: every day since her first day in the app. Doing as told and no tantrums: 16 */
+let streakRepair2Done = false;
+async function streakRepairDec8() {
+  if (streakRepair2Done || !me) return; streakRepair2Done = true;
+  const g = kids().find(k => /ginn/i.test(k.name)); if (!g) return;
+  const t = today(), y = addDays(t, -1), at = new Date().toISOString();
+  if (!K('streakfix').some(f => f.data.member === g.id && f.data.tag === 'dec8')) {
+    const days = [...ledger(g.id), ...K('chorelog').filter(c => c.data.member === g.id)].map(i => i.data.date).filter(Boolean).sort();
+    const first = days[0] && days[0] < '2026-11-07' ? days[0] : '2026-11-07', anchor = doneAllToday(g.id) ? t : y;
+    await add('streakfix', { member: g.id, date: anchor, n: daysBetween(first, anchor) + 1, at, tag: 'dec8' }, null, { silent: true });
+  }
+  for (const cat of ['told', 'calm']) {
+    if (K('behfix').some(f => f.data.member === g.id && f.data.cat === cat && f.data.tag === 'dec8')) continue;
+    const yesToday = cat === 'told' ? toldYes(g.id, t) : calmYesDays(g.id).includes(t);
+    await add('behfix', { member: g.id, cat, date: yesToday ? t : y, n: 16, at, tag: 'dec8' }, null, { silent: true });
+  }
+  render();
+}
 async function streakRepairNov18() {
   if (streakRepairDone || !me) return; streakRepairDone = true;
   for (const k of kids()) {
@@ -2329,8 +2347,10 @@ function chk(m) {
 }
 const calmEntry = (mid, d) => K('calmday').find(c => c.data.member === mid && c.data.date === d);
 function calmYesDays(mid) { return [...new Set(K('calmday').filter(c => c.data.member === mid && c.data.status === 'approved' && c.data.answer).map(c => c.data.date))].sort(); }
-function calmStreak(mid) { const set = new Set(calmYesDays(mid)); let d = set.has(today()) ? today() : addDays(today(), -1), n = 0; while (set.has(d)) { n++; d = addDays(d, -1); } return n; }
-function calmBest(mid) { let best = 0, run = 0, prev = null; for (const d of calmYesDays(mid)) { run = prev && daysBetween(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; } return best; }
+function behFixes(mid, cat) { const m = new Map(); K('behfix').filter(f => f.data.member === mid && f.data.cat === cat).sort((a, b) => (a.data.at || '').localeCompare(b.data.at || '')).forEach(f => m.set(f.data.date, f.data.n)); return m; }
+function calmStreak(mid) { const set = new Set(calmYesDays(mid)), fx = behFixes(mid, 'calm'); let d = set.has(today()) || fx.has(today()) ? today() : addDays(today(), -1), n = 0; for (let i = 0; i < 400; i++) { if (fx.has(d)) return n + fx.get(d); if (!set.has(d)) break; n++; d = addDays(d, -1); } return n; }
+function calmBest(mid) { return Math.max(calmBest0(mid), calmStreak(mid)); }
+function calmBest0(mid) { let best = 0, run = 0, prev = null; for (const d of calmYesDays(mid)) { run = prev && daysBetween(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; } return best; }
 const askAt = m => design(m) === 'fern' ? 20 * 60 : 20 * 60 + 30;
 const askLabel = m => design(m) === 'fern' ? '8pm' : '8:30pm';
 function calmQuestionDay() { const n = new Date(), h = n.getHours(); if (h * 60 + n.getMinutes() >= askAt(me) && !calmEntry(me.id, today())) return today(); if (h < 12 && !calmEntry(me.id, addDays(today(), -1))) return addDays(today(), -1); return null; }
@@ -3284,7 +3304,7 @@ function render() {
   if (same) window.scrollTo(0, y); else window.scrollTo(0, 0);
   const hd = document.querySelector('header.top'); if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
   if (view === 'pet') { mountPet(); mountPetExtras(); }
-  maybeStartBrush(); setTimeout(streakRepairNov18, 1500); maybeBabySurprise();
+  maybeStartBrush(); setTimeout(streakRepairNov18, 1500); setTimeout(streakRepairDec8, 2500); maybeBabySurprise();
   if (!visitTimer) scheduleVisit(true);
   if (view === 'calm') mountCalm();
   document.body.classList.remove('wide');
@@ -3635,8 +3655,11 @@ C.playlist = el => { const p = settings().playlists; p[el.dataset.x] = el.value.
 
 /* ===== Forms ===== */
 const F = {};
-A.fixStreak = el => { const k = el.dataset.id; openModal(`<h3>Set ${esc(nameOf(k))}'s chore streak</h3><form data-form="fixStreak"><input type="hidden" name="id" value="${k}"><label>Streak (days)</label><input name="n" type="number" min="0" max="365" required value="${currentStreak(k)}"><p class="muted">Use this if the streak has gone wrong. ${doneAllToday(k) ? 'Today is already counted.' : "Today isn't done yet, so it will go up by 1 when today's chores are done."}</p><button class="btn big">Save</button></form>`); };
-F.fixStreak = async f => { closeModal(); const n = Math.max(0, Math.round(Number(f.n) || 0)); await add('streakfix', { member: f.id, date: streakAnchor(f.id), n, at: new Date().toISOString(), by: me.id }, null, { silent: true }); toast(`${nameOf(f.id)}'s streak is now ${n} 🔥`); render(); };
+A.fixStreak = el => { const k = el.dataset.id; openModal(`<h3>Set ${esc(nameOf(k))}'s streaks</h3><label>Chore streak (days)</label><form data-form="fixStreak"><input type="hidden" name="id" value="${k}"><label>Streak (days)</label><input name="n" type="number" min="0" max="365" required value="${currentStreak(k)}"><p class="muted">Use this if the streak has gone wrong. ${doneAllToday(k) ? 'Today is already counted.' : "Today isn't done yet, so it will go up by 1 when today's chores are done."}</p><label>Doing as told streak (days)</label><input name="told" type="number" min="0" max="365" required value="${toldStreak(k)}">${calmTracked(member(k)) ? `<label>${design(member(k)) === 'fern' ? 'Respect' : 'No-tantrum'} streak (days)</label><input name="calm" type="number" min="0" max="365" required value="${calmStreak(k)}">` : ''}<button class="btn big">Save</button></form>`); };
+F.fixStreak = async f => { closeModal(); const n = Math.max(0, Math.round(Number(f.n) || 0)), at = new Date().toISOString(), t = today(), y = addDays(t, -1);
+  if (n !== currentStreak(f.id)) await add('streakfix', { member: f.id, date: streakAnchor(f.id), n, at, by: me.id }, null, { silent: true });
+  const tn = Math.max(0, Math.round(Number(f.told) || 0)); if (f.told !== undefined && tn !== toldStreak(f.id)) await add('behfix', { member: f.id, cat: 'told', date: toldYes(f.id, t) ? t : y, n: tn, at, by: me.id }, null, { silent: true });
+  const cn = Math.max(0, Math.round(Number(f.calm) || 0)); if (f.calm !== undefined && cn !== calmStreak(f.id)) await add('behfix', { member: f.id, cat: 'calm', date: calmYesDays(f.id).includes(t) ? t : y, n: cn, at, by: me.id }, null, { silent: true }); toast(`${nameOf(f.id)}'s streak is now ${n} 🔥`); render(); };
 F.addChore = f => { closeModal(); const days = DAY_SHORT.map((_, i) => f['day' + i] ? i : -1).filter(i => i >= 0); const grab = f.kind === 'grab'; const data = { name: f.name, points: Number(f.points) || 5, routine: ['morning', 'bedtime'].includes(f.kind) ? f.kind : '', who: f.who, days: days.length === 7 ? [] : days, grab };
   if (f.id) { toast('Chore saved'); return upd(f.id, data); }
   toast(grab ? 'Bonus job posted' : 'Chore added'); return add('chore', data, null); };
@@ -4066,8 +4089,9 @@ const toldEntry = (mid, d) => K('toldday').find(c => c.data.member === mid && c.
 const toldYes = (mid, d) => { const e = toldEntry(mid, d); return !!e && e.data.status === 'approved' && e.data.answer && toldOk(mid, d); };
 function toldQuestionDay() { const n = new Date(), h = n.getHours(); if (!toldOk(me.id, today())) return null; if (h * 60 + n.getMinutes() >= askAt(me) && !toldEntry(me.id, today())) return today(); const y = addDays(today(), -1); if (h < 12 && y >= TOLD_START && !toldEntry(me.id, y) && toldOk(me.id, y)) return y; return null; }
 function toldAskHtml(d) { return `<p style="font-weight:700;margin:6px 0 10px">Did you do as you were told ${d === today() ? 'today' : 'yesterday'}?</p><div class="grid2"><button class="btn" style="background:linear-gradient(180deg,#3B82F6,#1D4ED8)" data-act="toldAnswer" data-x="1" data-d="${d}">🫡 Yes, I did it!</button><button class="btn sec" data-act="toldAnswer" data-x="0" data-d="${d}">😕 Not today</button></div><p class="muted mt" style="margin-bottom:0">Be honest. Mum or Dad will check.</p>`; }
-function toldStreak(mid) { let d = toldYes(mid, today()) ? today() : addDays(today(), -1), n = 0; while (d >= TOLD_START && toldYes(mid, d)) { n++; d = addDays(d, -1); } return n; }
-function toldBest(mid) { let best = 0, run = 0; for (let d = TOLD_START; d <= today(); d = addDays(d, 1)) { if (toldYes(mid, d)) run++; else if (d !== today()) run = 0; best = Math.max(best, run); } return best; }
+function toldStreak(mid) { const fx = behFixes(mid, 'told'); let d = toldYes(mid, today()) || fx.has(today()) ? today() : addDays(today(), -1), n = 0; for (let i = 0; i < 400; i++) { if (fx.has(d)) return n + fx.get(d); if (!(d >= TOLD_START && toldYes(mid, d))) break; n++; d = addDays(d, -1); } return n; }
+function toldBest(mid) { return Math.max(toldBest0(mid), toldStreak(mid)); }
+function toldBest0(mid) { let best = 0, run = 0; for (let d = TOLD_START; d <= today(); d = addDays(d, 1)) { if (toldYes(mid, d)) run++; else if (d !== today()) run = 0; best = Math.max(best, run); } return best; }
 const catName = (m, cat) => cat === 'told' ? "doing as I'm told" : design(m) === 'fern' ? 'talking nicely' : 'no tantrums';
 function cardsRow(mid, cat, small) {
   const n = strikes(mid, today(), cat).length;
