@@ -979,9 +979,15 @@ class LocalStore {
 class SupaStore {
   constructor(c) { this.c = c; }
   async load() {
-    const [m, i] = await Promise.all([this.c.from('members').select('*'), this.c.from('items').select('*').order('created_at')]);
-    if (m.error) throw m.error; if (i.error) throw i.error;
-    return { members: m.data, items: i.data };
+    // Supabase sends at most 1,000 rows per request, so fetch the items in pages until all have arrived
+    const m = await this.c.from('members').select('*'); if (m.error) throw m.error;
+    const all = [];
+    for (let from = 0; from < 200000;) {
+      const { data, error } = await this.c.from('items').select('*').order('created_at').order('id').range(from, from + 999);
+      if (error) throw error; if (!data || !data.length) break;
+      all.push(...data); from += data.length;
+    }
+    return { members: m.data, items: all };
   }
   async add(kind, data, owner) {
     const { data: r, error } = await this.c.from('items').insert({ family_id: me.family_id, kind, owner: owner || null, data }).select().single();
@@ -2298,6 +2304,16 @@ function streakAnchor(mid) { const t = today(); return doneAllToday(mid) ? t : a
 /* one-off repair: Chris asked for Ginnie's and Fearne's streaks to be 12 (18 Nov 2026) */
 let streakRepairDone = false;
 /* one-off repair: Ginnie's streaks (8 Dec 2026). Chores: every day since her first day in the app. Doing as told and no tantrums: 16 */
+let choreDedupeDone = false;
+async function choreDedupe() {
+  if (choreDedupeDone || !me || !store || store.demo) return; choreDedupeDone = true;
+  const seen = new Map(), extra = [];
+  K('chorelog').slice().sort((a, b) => (a.created_at || '').localeCompare(b.created_at || '')).forEach(l => { const k = l.data.chore + '|' + l.data.member + '|' + l.data.date; if (seen.has(k)) extra.push(l); else seen.set(k, l); });
+  const all = new Set();
+  K('ledger').filter(i => i.data.cat === 'allchores').sort((a, b) => (a.created_at || '').localeCompare(b.created_at || '')).forEach(i => { const k = i.data.member + '|' + i.data.date; if (all.has(k)) extra.push(i); else all.add(k); });
+  for (const l of extra) { if (l.kind === 'chorelog' && l.data.ledger && items.some(i => i.id === l.data.ledger)) await del(l.data.ledger, { silent: true }); await del(l.id, { silent: true }); }
+  if (extra.length) render();
+}
 let streakRepair2Done = false;
 async function streakRepairDec8() {
   if (streakRepair2Done || !me) return; streakRepair2Done = true;
@@ -3304,7 +3320,7 @@ function render() {
   if (same) window.scrollTo(0, y); else window.scrollTo(0, 0);
   const hd = document.querySelector('header.top'); if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
   if (view === 'pet') { mountPet(); mountPetExtras(); }
-  maybeStartBrush(); setTimeout(streakRepairNov18, 1500); setTimeout(streakRepairDec8, 2500); maybeBabySurprise();
+  maybeStartBrush(); setTimeout(streakRepairNov18, 1500); setTimeout(async () => { await choreDedupe(); streakRepairDec8(); }, 2500); maybeBabySurprise();
   if (!visitTimer) scheduleVisit(true);
   if (view === 'calm') mountCalm();
   document.body.classList.remove('wide');
